@@ -70,3 +70,10 @@ This rebuilds and deploys to Cloudflare Pages with the verification tag live.
 
 Then in Search Console click **Verify** and submit:
 - `https://YOUR-LIVE-URL/sitemap-index.xml`
+
+## New post generator
+Create a Discover-ready post (maxres YouTube thumbnail, required frontmatter):
+```bash
+npm run new:post -- --title "My New Techno Set" --category Techno --videoId "VIDEO_ID"
+```
+Optional: `--description "..." --tags "techno,mix,young network"`
