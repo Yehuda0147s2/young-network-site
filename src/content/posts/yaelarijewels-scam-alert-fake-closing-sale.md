@@ -18,6 +18,8 @@ draft: false
 
 ## Urgent warning summary
 
+![Screenshot of the yaelarijewels.com homepage captured on December 23, 2026](/images/scam-alert/yaelarijewels-homepage.jpg)
+
 The site `yaelarijewels.com` (especially the story page at `/pages/our-story`) claims a small jewelry store is "closing after many years." The facts do not match that story.
 
 This is the pattern: a polished storefront, sad emotional copy, huge discounts, fake urgency, and a checkout that asks for your money fast. The best case is you pay inflated shipping for cheap dropshipped jewelry worth a few shekels. The worst case is your card details end up in a phishing flow.
