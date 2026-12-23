@@ -7,7 +7,7 @@ export const SITE = {
   youtubeChannelUrl: 'https://www.youtube.com/@YoungNetworkOfficial',
   youtubeChannelId: 'UC4XxycwvSTNNvMbvjRbP2Eg',
   youtubeChannelName: 'Young Network Official',
-  contactEmail: 'your-email@example.com', // TODO: replace with your real contact email
+  contactEmail: 'yehuda0147s2@gmail.com',
   googleSiteVerification: '', // TODO: paste Google Search Console HTML-tag verification code here
   adsensePublisherId: 'ca-pub-1635398543381416',
   adsenseSlots: {
