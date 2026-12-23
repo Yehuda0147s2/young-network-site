@@ -8,7 +8,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "gsc:sync": "npm run build && npx wrangler pages deploy dist --project-name young-network"
+    "gsc:sync": "npm run build && npx wrangler@3 pages deploy dist --project-name young-network --branch main --commit-dirty=true"
   },
   "dependencies": {
     "@astrojs/mdx": "^4.2.0",
