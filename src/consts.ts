@@ -1,11 +1,11 @@
 export const SITE = {
   name: 'Young Network',
-  title: 'Young Network — Music, Techno & Life Tips',
-  description: 'Young Network covers electronic music, techno culture, production, and practical life tips with videos and articles.',
-  url: 'https://youngnetworknews.blogspot.com', // TODO: replace with your real domain (e.g. https://youngnetwork.com)
+  title: 'Young Network (YN / BrightBolt) — Music, Techno & Life Tips',
+  description: 'Young Network (YN / BrightBolt) covers electronic music, techno culture, production, and practical life tips with videos and articles.',
+  url: 'https://young-network.pages.dev', // Cloudflare Pages default; replace with your real domain when ready
   author: 'Young Network',
-  youtubeChannelUrl: 'https://www.youtube.com/@YoungNetworkOfficial', // TODO: confirm your YouTube channel URL
-  youtubeChannelId: '', // TODO: optional YouTube channel ID (e.g. UC4XxycwvSTNNvMbvjRbP2Eg)
+  youtubeChannelUrl: 'https://www.youtube.com/@YoungNetworkOfficial',
+  youtubeChannelId: 'UC4XxycwvSTNNvMbvjRbP2Eg',
   youtubeChannelName: 'Young Network Official',
   contactEmail: 'your-email@example.com', // TODO: replace with your real contact email
   googleSiteVerification: '', // TODO: paste Google Search Console HTML-tag verification code here

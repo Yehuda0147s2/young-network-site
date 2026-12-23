@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://youngnetworknews.blogspot.com/sitemap-index.xml

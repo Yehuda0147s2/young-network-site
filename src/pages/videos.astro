@@ -3,14 +3,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import YouTubeEmbed from '../components/YouTubeEmbed.astro';
 import { getCollection } from 'astro:content';
 import { SITE } from '../consts';
+import { getYouTubeVideos } from '../utils/youtubeFeed';
 
 const videoPosts = (await getCollection('posts', ({ data }) => !data.draft && !!data.videoId))
   .sort((a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf());
 
-const channelVideos = [
-  { id: 'PJVIEv5D2N4', title: 'Netanyahu - The Magic Hat Song (Official Music Video)' },
-  { id: 'dVooX6MYMzA', title: 'YoungKush — One Day (Official Music Video) | Anime AMV' }
-];
+const channelVideos = await getYouTubeVideos(6);
 ---
 <BaseLayout title="Videos" description="Watch the latest Young Network videos, music releases, and mixes." canonical={new URL('/videos/', SITE.url).toString()}>
   <section class="page-hero">

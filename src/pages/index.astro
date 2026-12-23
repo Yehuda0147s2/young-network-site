@@ -4,14 +4,12 @@ import PostCard from '../components/PostCard.astro';
 import YouTubeEmbed from '../components/YouTubeEmbed.astro';
 import { getCollection } from 'astro:content';
 import { SITE, CATEGORIES } from '../consts';
+import { getYouTubeVideos } from '../utils/youtubeFeed';
 
 const posts = (await getCollection('posts', ({ data }) => !data.draft))
   .sort((a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf());
 const latest = posts.slice(0, 3);
-const featuredVideos = [
-  { id: 'PJVIEv5D2N4', title: 'Netanyahu - The Magic Hat Song (Official Music Video)' },
-  { id: 'dVooX6MYMzA', title: 'YoungKush — One Day (Official Music Video) | Anime AMV' }
-];
+const featuredVideos = (await getYouTubeVideos(4)).slice(0, 2);
 
 const websiteLd = {
   '@context': 'https://schema.org',
