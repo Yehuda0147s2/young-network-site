@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../consts';
+---
+<BaseLayout title="Contact" description="Contact Young Network for collaborations, music, and creator inquiries." canonical={new URL('/contact/', SITE.url).toString()}>
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="breadcrumbs"><a href="/">Home</a> / <span>Contact</span></p>
+      <p class="eyebrow">Contact</p>
+      <h1>Get in touch</h1>
+      <p class="lead">For collaborations, music/video inquiries, or feedback — reach out through the channels below.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap" style="max-width: 860px;">
+      <div class="grid grid-2">
+        <div class="card" style="padding:1.25rem;">
+          <h2 style="font-size:1.3rem;">Social / Direct</h2>
+          <p class="muted">Fastest way to reach Young Network.</p>
+          <ul style="margin:0; padding-left:1.1rem;">
+            <li>YouTube: <a href={SITE.youtubeChannelUrl} target="_blank" rel="noopener noreferrer">Young Network Official</a></li>
+            <li>Instagram: <a href={SITE.social.instagram} target="_blank" rel="noopener noreferrer">@youngnetworkofficialpro</a></li>
+            <li>TikTok: <a href={SITE.social.tiktok} target="_blank" rel="noopener noreferrer">@youngkush0147s</a></li>
+          </ul>
+        </div>
+        <div class="card" style="padding:1.25rem;">
+          <h2 style="font-size:1.3rem;">Business / Collabs</h2>
+          <p class="muted">For business inquiries, collaborations, and media requests.</p>
+          <p style="margin:0;"><strong>Email:</strong> <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a></p>
+          <p style="margin-top:1rem;" class="muted">Set your real email in <code>src/consts.ts</code> (<code>SITE.contactEmail</code>).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

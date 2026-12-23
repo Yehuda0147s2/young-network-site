@@ -1,0 +1,56 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../consts';
+
+const personLd = {
+  '@context': 'https://schema.org',
+  '@type': 'AboutPage',
+  name: `About ${SITE.name}`,
+  url: new URL('/about/', SITE.url).toString(),
+  mainEntity: {
+    '@type': 'Person',
+    name: SITE.author,
+    url: new URL('/about/', SITE.url).toString(),
+    description: 'Creator behind Young Network, publishing music, techno culture content, and practical life tips.',
+    sameAs: [SITE.youtubeChannelUrl, SITE.social.instagram, SITE.social.tiktok]
+  }
+};
+---
+<BaseLayout title="About" description="About Young Network — music, techno culture, and life tips from an independent creator." canonical={new URL('/about/', SITE.url).toString()} jsonLd={personLd}>
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="breadcrumbs"><a href="/">Home</a> / <span>About</span></p>
+      <p class="eyebrow">About</p>
+      <h1>Young Network</h1>
+      <p class="lead">An independent creator brand built around sound, momentum, and practical growth.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap" style="max-width: 860px;">
+      <div class="author-box" style="margin-top:0;">
+        <div class="author-avatar">YN</div>
+        <div>
+          <strong>{SITE.author}</strong>
+          <p>Creator, musician, and builder behind Young Network. I publish music releases, techno-inspired content, and practical life tips for creators who want to stay consistent and level up.</p>
+        </div>
+      </div>
+
+      <div class="prose" style="padding-bottom:0;">
+        <h2>What you’ll find here</h2>
+        <p><strong>Music & Techno:</strong> releases, mixes, production notes, and culture around electronic sound.</p>
+        <p><strong>Life Tips:</strong> real-world habits, mindset, focus, and creator routines that actually help.</p>
+
+        <h2>Why trust this site</h2>
+        <p>Every article includes a visible author, publish date, and update date when changed. We aim for clear, useful, experience-based content — no empty clickbait.</p>
+
+        <h2>Connect</h2>
+        <ul>
+          <li>YouTube: <a href={SITE.youtubeChannelUrl} target="_blank" rel="noopener noreferrer">{SITE.youtubeChannelUrl}</a></li>
+          <li>Instagram: <a href={SITE.social.instagram} target="_blank" rel="noopener noreferrer">{SITE.social.instagram}</a></li>
+          <li>TikTok: <a href={SITE.social.tiktok} target="_blank" rel="noopener noreferrer">{SITE.social.tiktok}</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

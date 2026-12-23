@@ -1,0 +1,24 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  post: CollectionEntry<'posts'>;
+}
+const { post } = Astro.props;
+const { title, description, heroImage, heroImageAlt, category, publishDate, author } = post.data;
+const dateLabel = publishDate.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+---
+<article class="card">
+  <a href={`/posts/${post.slug}/`} class="card-media" aria-label={title}>
+    <img src={heroImage} alt={heroImageAlt} loading="lazy" decoding="async" width="1200" height="675" />
+  </a>
+  <div class="card-body">
+    <span class={`pill ${category}`}>{category.replace('-', ' ')}</span>
+    <h3><a href={`/posts/${post.slug}/`} style="color:inherit">{title}</a></h3>
+    <p>{description}</p>
+    <div class="meta">
+      <span>By {author}</span>
+      <time datetime={publishDate.toISOString()}>{dateLabel}</time>
+    </div>
+  </div>
+</article>

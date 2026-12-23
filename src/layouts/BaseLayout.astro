@@ -1,0 +1,127 @@
+---
+import '../styles/global.css';
+import { SITE } from '../consts';
+
+interface Props {
+  title: string;
+  description?: string;
+  image?: string;
+  type?: 'website' | 'article';
+  canonical?: string;
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+}
+const {
+  title,
+  description = SITE.description,
+  image = '/images/og-default.svg',
+  type = 'website',
+  canonical = Astro.url.href,
+  noindex = false,
+  jsonLd
+} = Astro.props;
+const fullTitle = title.includes(SITE.name) ? title : `${title} | ${SITE.name}`;
+const imageUrl = image.startsWith('http') ? image : new URL(image, SITE.url).toString();
+const jsonLdArray = !jsonLd ? [] : Array.isArray(jsonLd) ? jsonLd : [jsonLd];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content={noindex ? 'noindex,nofollow' : 'max-image-preview:large, max-snippet:-1, max-video-preview:-1'} />
+    {SITE.googleSiteVerification && <meta name="google-site-verification" content={SITE.googleSiteVerification} />}
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="alternate" type="application/rss+xml" title={SITE.title} href={new URL('/rss.xml', SITE.url)} />
+
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={imageUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageUrl} />
+    <meta name="theme-color" content="#0a0b10" />
+
+    {jsonLdArray.map((obj) => (
+      <script type="application/ld+json" set:html={JSON.stringify(obj)} />
+    ))}
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap nav">
+        <a class="brand" href="/" aria-label={SITE.name}>
+          <span class="brand-mark">YN</span>
+          <span class="brand-name">{SITE.name}</span>
+        </a>
+        <button class="menu-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">Menu</button>
+        <nav id="nav-links" class="nav-links" aria-label="Primary">
+          <a href="/music/">Music</a>
+          <a href="/techno/">Techno</a>
+          <a href="/life-tips/">Life Tips</a>
+          <a href="/videos/">Videos</a>
+          <a href="/about/">About</a>
+          <a class="btn-sub" href={SITE.youtubeChannelUrl} target="_blank" rel="noopener noreferrer">Subscribe</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-grid">
+        <div>
+          <div class="brand footer-brand"><span class="brand-mark">YN</span><span class="brand-name">{SITE.name}</span></div>
+          <p class="muted">Music, techno culture, and life tips for creators and night owls.</p>
+          <div class="socials">
+            <a href={SITE.social.youtube} target="_blank" rel="noopener noreferrer">YouTube</a>
+            <a href={SITE.social.instagram} target="_blank" rel="noopener noreferrer">Instagram</a>
+            <a href={SITE.social.tiktok} target="_blank" rel="noopener noreferrer">TikTok</a>
+          </div>
+        </div>
+        <div>
+          <p class="footer-head">Categories</p>
+          <ul class="footer-links">
+            <li><a href="/music/">Music</a></li>
+            <li><a href="/techno/">Techno</a></li>
+            <li><a href="/life-tips/">Life Tips</a></li>
+            <li><a href="/videos/">Videos</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-head">Trust</p>
+          <ul class="footer-links">
+            <li><a href="/about/">About</a></li>
+            <li><a href="/contact/">Contact</a></li>
+            <li><a href="/rss.xml">RSS</a></li>
+            <li><a href="/sitemap-index.xml">Sitemap</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="wrap footer-bottom">
+        <small>© {new Date().getFullYear()} {SITE.name}. All rights reserved.</small>
+      </div>
+    </footer>
+
+    <script>
+      const btn = document.querySelector('.menu-toggle');
+      const nav = document.getElementById('nav-links');
+      btn?.addEventListener('click', () => {
+        const open = btn.getAttribute('aria-expanded') === 'true';
+        btn.setAttribute('aria-expanded', String(!open));
+        nav?.classList.toggle('open', !open);
+      });
+    </script>
+  </body>
+</html>

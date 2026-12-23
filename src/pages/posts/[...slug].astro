@@ -1,0 +1,80 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import YouTubeEmbed from '../../components/YouTubeEmbed.astro';
+import { SITE } from '../../consts';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('posts', ({ data }) => !data.draft);
+  return posts.map((post) => ({ params: { slug: post.slug }, props: { post } }));
+}
+
+interface Props { post: CollectionEntry<'posts'> }
+const { post } = Astro.props;
+const { Content } = await post.render();
+const { title, description, publishDate, updatedDate, author, heroImage, heroImageAlt, heroImageWidth, heroImageHeight, category, tags, videoId } = post.data;
+const canonical = new URL(`/posts/${post.slug}/`, SITE.url).toString();
+const imageUrl = heroImage.startsWith('http') ? heroImage : new URL(heroImage, SITE.url).toString();
+const dateLabel = publishDate.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+const updatedLabel = updatedDate?.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+
+const articleLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: title,
+  description,
+  image: [{ '@type': 'ImageObject', url: imageUrl, width: heroImageWidth, height: heroImageHeight }],
+  datePublished: publishDate.toISOString(),
+  dateModified: (updatedDate ?? publishDate).toISOString(),
+  author: { '@type': 'Person', name: author, url: new URL('/about/', SITE.url).toString(), sameAs: [SITE.youtubeChannelUrl] },
+  publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url, logo: { '@type': 'ImageObject', url: new URL('/favicon.svg', SITE.url).toString() }, sameAs: [SITE.youtubeChannelUrl, SITE.social.instagram, SITE.social.tiktok] },
+  mainEntityOfPage: canonical,
+  articleSection: category,
+  keywords: tags.join(', ')
+};
+
+const videoLd = videoId ? {
+  '@context': 'https://schema.org',
+  '@type': 'VideoObject',
+  name: title,
+  description,
+  thumbnailUrl: [`https://i.ytimg.com/vi/${videoId}/maxresdefault.jpg`, `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`],
+  uploadDate: publishDate.toISOString(),
+  embedUrl: `https://www.youtube-nocookie.com/embed/${videoId}`,
+  contentUrl: `https://www.youtube.com/watch?v=${videoId}`,
+  publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+  author: { '@type': 'Person', name: author, sameAs: [SITE.youtubeChannelUrl] }
+} : null;
+
+const jsonLd = videoLd ? [articleLd, videoLd] : [articleLd];
+---
+<BaseLayout title={title} description={description} image={heroImage} type="article" canonical={canonical} jsonLd={jsonLd}>
+  <article class="article-hero">
+    <div class="article-wrap">
+      <p class="breadcrumbs"><a href="/">Home</a> / <a href={`/${category}/`}>{category.replace('-', ' ')}</a> / <span>{title}</span></p>
+      <p class="eyebrow">{category.replace('-', ' ')}</p>
+      <h1>{title}</h1>
+      <p class="lead">{description}</p>
+      <div class="article-meta">
+        <span>By <a href="/about/">{author}</a></span>
+        <time datetime={publishDate.toISOString()}>Published {dateLabel}</time>
+        {updatedDate && <time datetime={updatedDate.toISOString()}>Updated {updatedLabel}</time>}
+      </div>
+
+      {videoId && <div style="margin: 1rem 0 1.25rem;"><YouTubeEmbed videoId={videoId} title={title} /></div>}
+      <img class="hero-image" src={heroImage} alt={heroImageAlt} width={heroImageWidth} height={heroImageHeight} loading="eager" fetchpriority="high" decoding="async" />
+    </div>
+  </article>
+
+  <div class="article-wrap prose">
+    <Content />
+
+    <aside class="author-box">
+      <div class="author-avatar">YN</div>
+      <div>
+        <strong>{author}</strong>
+        <p>Young Network creates music, techno culture content, and practical life tips. <a href={SITE.youtubeChannelUrl} target="_blank" rel="noopener noreferrer">Watch on YouTube</a>.</p>
+      </div>
+    </aside>
+  </div>
+</BaseLayout>
