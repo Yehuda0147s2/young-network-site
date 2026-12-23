@@ -51,6 +51,10 @@ const jsonLdArray = !jsonLd ? [] : Array.isArray(jsonLd) ? jsonLd : [jsonLd];
     <meta name="twitter:image" content={imageUrl} />
     <meta name="theme-color" content="#0a0b10" />
 
+    {SITE.adsensePublisherId && (
+      <script async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${SITE.adsensePublisherId}`} crossorigin="anonymous"></script>
+    )}
+
     {jsonLdArray.map((obj) => (
       <script type="application/ld+json" set:html={JSON.stringify(obj)} />
     ))}

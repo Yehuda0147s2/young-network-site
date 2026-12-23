@@ -9,6 +9,11 @@ export const SITE = {
   youtubeChannelName: 'Young Network Official',
   contactEmail: 'your-email@example.com', // TODO: replace with your real contact email
   googleSiteVerification: '', // TODO: paste Google Search Console HTML-tag verification code here
+  adsensePublisherId: 'ca-pub-1635398543381416',
+  adsenseSlots: {
+    home: '',   // TODO: AdSense ad slot ID for homepage
+    post: ''    // TODO: AdSense ad slot ID for post pages
+  },
   social: {
     youtube: 'https://www.youtube.com/@YoungNetworkOfficial',
     instagram: 'https://www.instagram.com/youngnetworkofficialpro/',

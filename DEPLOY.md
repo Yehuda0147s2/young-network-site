@@ -77,3 +77,12 @@ Create a Discover-ready post (maxres YouTube thumbnail, required frontmatter):
 npm run new:post -- --title "My New Techno Set" --category Techno --videoId "VIDEO_ID"
 ```
 Optional: `--description "..." --tags "techno,mix,young network"`
+
+## Ads (Google AdSense)
+1. Get approved for AdSense and copy your publisher ID (`ca-pub-...`).
+2. In `src/consts.ts` set:
+   - `adsensePublisherId`
+   - `adsenseSlots.home` / `adsenseSlots.post` (create ad units in AdSense)
+3. Add `public/ads.txt` with your line, e.g.:
+   `google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0`
+4. Run `npm run gsc:sync` to deploy.

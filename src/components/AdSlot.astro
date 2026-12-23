@@ -1,0 +1,40 @@
+---
+import { SITE } from '../consts';
+
+interface Props {
+  slot?: string;
+  format?: string;
+  layout?: string;
+  responsive?: boolean;
+  style?: string;
+  label?: string;
+}
+const {
+  slot = '',
+  format = 'auto',
+  layout = '',
+  responsive = true,
+  style = 'display:block',
+  label = 'Advertisement'
+} = Astro.props;
+const enabled = Boolean(SITE.adsensePublisherId && slot);
+---
+{enabled && (
+  <aside class="ad-slot" aria-label={label}>
+    <p class="ad-label">{label}</p>
+    <ins
+      class="adsbygoogle"
+      style={style}
+      data-ad-client={SITE.adsensePublisherId}
+      data-ad-slot={slot}
+      data-ad-format={format}
+      data-full-width-responsive={responsive ? 'true' : 'false'}
+      {...(layout ? { 'data-ad-layout': layout } : {})}
+    ></ins>
+    <script is:inline>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  </aside>
+)}
+<style>
+  .ad-slot { margin: 1.25rem 0; }
+  .ad-label { margin: 0 0 .35rem; font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: #8a8f9c; }
+</style>

@@ -2,6 +2,7 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import YouTubeEmbed from '../../components/YouTubeEmbed.astro';
+import AdSlot from '../../components/AdSlot.astro';
 import { SITE } from '../../consts';
 
 export async function getStaticPaths() {
@@ -67,8 +68,10 @@ const jsonLd = videoLd ? [articleLd, videoLd] : [articleLd];
   </article>
 
   <div class="article-wrap prose">
+    <AdSlot slot={SITE.adsenseSlots.post} label="Advertisement" />
     <Content />
 
+    <AdSlot slot={SITE.adsenseSlots.post} label="Advertisement" />
     <aside class="author-box">
       <div class="author-avatar">YN</div>
       <div>

@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PostCard from '../components/PostCard.astro';
 import YouTubeEmbed from '../components/YouTubeEmbed.astro';
+import AdSlot from '../components/AdSlot.astro';
 import { getCollection } from 'astro:content';
 import { SITE, CATEGORIES } from '../consts';
 import { getYouTubeVideos } from '../utils/youtubeFeed';
@@ -75,6 +76,7 @@ const websiteLd = {
       <div class="grid grid-3">
         {latest.map((post) => <PostCard post={post} />)}
       </div>
+      <AdSlot slot={SITE.adsenseSlots.home} label="Advertisement" />
     </div>
   </section>
 </BaseLayout>
