@@ -20,7 +20,7 @@ export const FALLBACK_VIDEOS: YouTubeVideo[] = [
   },
   {
     id: 'dVooX6MYMzA',
-    title: 'YoungKush — One Day (Official Music Video) | Anime AMV',
+    title: 'YoungKush - One Day (Official Music Video) | Anime AMV',
     published: '2026-12-01T00:00:00Z',
     thumbnail: 'https://i.ytimg.com/vi/dVooX6MYMzA/maxresdefault.jpg',
     url: 'https://www.youtube.com/watch?v=dVooX6MYMzA'
@@ -32,10 +32,19 @@ function pickTag(block: string, tag: string): string {
   return m ? m[1].replace('<![CDATA[', '').replace(']]>', '').trim() : '';
 }
 
-function pickThumb(block: string, videoId: string): string {
-  const m = block.match(/<media:thumbnail[^>]*url="([^"]+)"/i);
-  if (m?.[1]) return m[1];
-  return `https://i.ytimg.com/vi/${videoId}/maxresdefault.jpg`;
+async function resolveThumb(videoId: string): Promise<string> {
+  // Prefer maxresdefault (1280x720) for Google Discover / high-quality embeds.
+  const maxres = `https://i.ytimg.com/vi/${videoId}/maxresdefault.jpg`;
+  try {
+    const res = await fetch(maxres, { method: 'HEAD' });
+    const contentType = res.headers.get('content-type') || '';
+    const len = Number(res.headers.get('content-length') || '0');
+    // YouTube sometimes returns a small placeholder image with 200/404-like behavior; accept real images.
+    if (res.ok && contentType.startsWith('image') && len > 5000) return maxres;
+  } catch {
+    // fall through to hqdefault
+  }
+  return `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`;
 }
 
 export async function getYouTubeVideos(limit = 6): Promise<YouTubeVideo[]> {
@@ -44,18 +53,22 @@ export async function getYouTubeVideos(limit = 6): Promise<YouTubeVideo[]> {
     if (!res.ok) throw new Error(`YouTube feed HTTP ${res.status}`);
     const xml = await res.text();
     const entries = xml.match(/<entry>[\s\S]*?<\/entry>/g) ?? [];
-    const videos = entries.map((entry) => {
-      const id = pickTag(entry, 'yt:videoId');
-      const title = pickTag(entry, 'title') || 'YouTube video';
-      const published = pickTag(entry, 'published') || new Date().toISOString();
-      return {
-        id,
-        title,
-        published,
-        thumbnail: pickThumb(entry, id) || `https://i.ytimg.com/vi/${id}/hqdefault.jpg`,
-        url: `https://www.youtube.com/watch?v=${id}`
-      } satisfies YouTubeVideo;
-    }).filter((v) => v.id);
+    const videos = (
+      await Promise.all(
+        entries.map(async (entry) => {
+          const id = pickTag(entry, 'yt:videoId');
+          const title = pickTag(entry, 'title') || 'YouTube video';
+          const published = pickTag(entry, 'published') || new Date().toISOString();
+          return {
+            id,
+            title,
+            published,
+            thumbnail: await resolveThumb(id),
+            url: `https://www.youtube.com/watch?v=${id}`
+          } satisfies YouTubeVideo;
+        })
+      )
+    ).filter((v) => v.id);
 
     return videos.length ? videos.slice(0, limit) : FALLBACK_VIDEOS.slice(0, limit);
   } catch (err) {
