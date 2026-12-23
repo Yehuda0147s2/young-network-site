@@ -27,7 +27,7 @@ import { SITE } from '../consts';
         <div class="card" style="padding:1.25rem;">
           <h2 style="font-size:1.3rem;">Business / Collabs</h2>
           <p class="muted">For business inquiries, collaborations, and media requests.</p>
-          {SITE.contactEmail && !SITE.contactEmail.includes('example.com') && (
+          {SITE.contactEmail && (
             <p style="margin:0;"><strong>Email:</strong> <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a></p>
           )}
           <p style="margin-top:1rem;" class="muted">For privacy questions, see our <a href="/privacy/">Privacy Policy</a>.</p>

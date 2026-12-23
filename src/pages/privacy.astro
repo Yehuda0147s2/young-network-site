@@ -65,6 +65,7 @@ const lastUpdated = 'December 2026';
         For privacy questions or requests, please use our <a href="/contact/">Contact page</a> or reach out through our official channels:
       </p>
       <ul>
+        {SITE.contactEmail && <li>Email: <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a></li>}
         <li>YouTube: <a href={SITE.social.youtube} target="_blank" rel="noopener noreferrer">@YoungNetworkOfficial</a></li>
         <li>Instagram: <a href={SITE.social.instagram} target="_blank" rel="noopener noreferrer">@youngnetworkofficialpro</a></li>
         <li>TikTok: <a href={SITE.social.tiktok} target="_blank" rel="noopener noreferrer">@youngkush0147s</a></li>
