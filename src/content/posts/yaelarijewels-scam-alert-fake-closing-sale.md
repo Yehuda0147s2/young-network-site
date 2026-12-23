@@ -111,15 +111,41 @@ Act fast. Don't wait for a shipping email.
 
 If you only visited the page but did not enter details, close it and don't go back.
 
-## How to spot fake closing-sale stores
+## How this scam works (step by step)
 
-Before you buy from any "closing sale" ad:
+Scams like this usually follow the same playbook:
 
-- Check domain age (a "years old" brand on a days-old domain is a lie).
-- Look for real company details (name, address, support, real policies).
-- Search the domain name plus "scam" or "reviews."
-- Be suspicious of "free + shipping" + countdown timers.
-- Never pay under pressure.
+1. **Ad with emotion:** "family business closing," "last chance," or a huge giveaway.
+2. **Professional-looking store:** a clean template makes it feel legit.
+3. **Fake urgency:** countdown timers, "96% claimed," or "only today."
+4. **Small payment trap:** "free item, just pay shipping" lowers your guard.
+5. **Data/ money capture:** you enter card details quickly.
+6. **Domain switch:** when exposed, scammers move to a similar new domain.
+
+## Tips to identify websites like this
+
+Before you buy from any ad, run this quick check:
+
+### 1. Check the domain age
+Use a WHOIS lookup. If the brand claims "years in business" but the domain was registered days or weeks ago, walk away.
+
+### 2. Check the real business details
+Look for a real company name, physical address, working support email, and clear return/refund policy. Copy-paste generic policies are a warning sign.
+
+### 3. Look at the offer
+"Free + shipping," extreme discounts (80-90%), and luxury claims for almost nothing are classic bait.
+
+### 4. Watch for pressure tactics
+Countdown timers, "only X left," and "96% claimed" are often fake. Real stores don't need panic to sell.
+
+### 5. Search outside the site
+Google the domain name plus words like "scam," "review," "chargeback," or "phishing." Check trust tools, but don't rely on one score only.
+
+### 6. Check the URL carefully
+Scammers use similar names (like `yaelarijewels.com` vs `yaelarijewelry.com`) to confuse people. One letter change can be a new trap.
+
+### 7. Use safer payment habits
+Use a credit card (not debit) when possible, avoid paying under pressure, and never send card details on a site you don't trust.
 
 For more practical safety habits, read [Focus Like a Creator: 7 Life Tips for Consistency Without Burnout](/posts/life-tips-focus-for-creators/) (the same "slow down, don't react fast" rule applies online). You can also review our [Privacy Policy](/privacy/) and [Contact](/contact/) page.
 
