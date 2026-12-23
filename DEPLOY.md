@@ -19,17 +19,17 @@ npm run preview
 ## Cloudflare Pages (recommended)
 ### One-time login + first deploy
 ```bash
-cd C:\Users\yehud\TOOLS\workspace\engineering\young-network-site
+cd C:\Users\yehud\TOOLS\workspace\engineering\young-network
 npx wrangler login
 npm run build
-npx wrangler pages deploy dist --project-name young-network-site
+npx wrangler pages deploy dist --project-name young-network
 ```
-Wrangler will print the live URL (usually `https://young-network-site.pages.dev`).
+Wrangler will print the live URL (usually `https://young-network.pages.dev`).
 
 After the first deploy, set `SITE.url` in `src/consts.ts` to the exact live HTTPS URL, then rebuild + redeploy:
 ```bash
 npm run build
-npx wrangler pages deploy dist --project-name young-network-site
+npx wrangler pages deploy dist --project-name young-network
 ```
 
 ### GitHub Actions auto-rebuild (already configured)

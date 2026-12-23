@@ -2,7 +2,7 @@ export const SITE = {
   name: 'Young Network',
   title: 'Young Network (YN / BrightBolt) — Music, Techno & Life Tips',
   description: 'Young Network (YN / BrightBolt) covers electronic music, techno culture, production, and practical life tips with videos and articles.',
-  url: 'https://young-network-site.pages.dev', // Cloudflare Pages default; replace with actual live URL after first deploy
+  url: 'https://young-network.pages.dev', // Cloudflare Pages default; replace with actual live URL after first deploy
   author: 'Young Network',
   youtubeChannelUrl: 'https://www.youtube.com/@YoungNetworkOfficial',
   youtubeChannelId: 'UC4XxycwvSTNNvMbvjRbP2Eg',

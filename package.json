@@ -1,5 +1,5 @@
 {
-  "name": "young-network-site",
+  "name": "young-network",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -8,7 +8,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "gsc:sync": "npm run build && npx wrangler pages deploy dist --project-name young-network-site"
+    "gsc:sync": "npm run build && npx wrangler pages deploy dist --project-name young-network"
   },
   "dependencies": {
     "@astrojs/mdx": "^4.2.0",
