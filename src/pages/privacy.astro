@@ -1,0 +1,80 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../consts';
+
+const canonical = new URL('/privacy/', SITE.url).toString();
+const lastUpdated = 'December 2026';
+---
+<BaseLayout
+  title="Privacy Policy"
+  description="Privacy Policy for Young Network (YOUNG NETWORK). Learn how we handle data, cookies, Google AdSense, and third-party services."
+  canonical={canonical}
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="breadcrumbs"><a href="/">Home</a> / <span>Privacy Policy</span></p>
+      <p class="eyebrow">Privacy Policy</p>
+      <h1>Privacy Policy</h1>
+      <p class="lead">This policy explains how Young Network (YOUNG NETWORK) handles information when you visit this site.</p>
+      <p class="muted"><strong>Last updated:</strong> {lastUpdated}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap prose" style="max-width: 860px;">
+      <h2>Introduction</h2>
+      <p>
+        Young Network ("YOUNG NETWORK", "we", "us") operates <a href={SITE.url}>{SITE.url}</a>.
+        By using this site, you agree to this Privacy Policy. If you do not agree, please do not use the site.
+      </p>
+
+      <h2>Information We Collect</h2>
+      <p>We may collect limited information in the following ways:</p>
+      <ul>
+        <li><strong>Log data:</strong> When you visit, standard technical data may be collected by our hosting/analytics providers, such as IP address, browser type, device information, referring pages, pages visited, and timestamps.</li>
+        <li><strong>Analytics:</strong> If analytics tools are enabled, they may collect usage data to help us understand how visitors use the site and improve content.</li>
+        <li><strong>Voluntary information:</strong> If you contact us directly (for example through social media or a contact channel), you may choose to share information such as your name, handle, or message.</li>
+      </ul>
+
+      <h2>Cookies &amp; Third-Party Advertising (Google AdSense)</h2>
+      <p>
+        This site may display ads served by Google AdSense. Third-party vendors, including Google, use cookies to serve ads
+        based on a user's prior visits to this website or other websites.
+      </p>
+      <p>
+        Google's use of advertising cookies (including the DART/DoubleClick cookie) enables it and its partners to serve ads
+        to you based on your visit to this site and/or other sites on the Internet.
+      </p>
+      <p>You can opt out of personalized advertising by visiting:</p>
+      <ul>
+        <li><a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer">Google Ad Settings</a></li>
+        <li><a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer">AboutAds opt-out</a></li>
+      </ul>
+      <p>
+        You can also manage cookies through your browser settings. Disabling cookies may affect how some parts of the site work.
+      </p>
+
+      <h2>Google Services &amp; External Links</h2>
+      <p>
+        Our content may include embedded or external links to third-party services such as YouTube, Instagram, and TikTok.
+        These services have their own privacy policies and practices. We are not responsible for the privacy practices of third-party websites or services.
+      </p>
+
+      <h2>Contact Information</h2>
+      <p>
+        For privacy questions or requests, please use our <a href="/contact/">Contact page</a> or reach out through our official channels:
+      </p>
+      <ul>
+        <li>YouTube: <a href={SITE.social.youtube} target="_blank" rel="noopener noreferrer">@YoungNetworkOfficial</a></li>
+        <li>Instagram: <a href={SITE.social.instagram} target="_blank" rel="noopener noreferrer">@youngnetworkofficialpro</a></li>
+        <li>TikTok: <a href={SITE.social.tiktok} target="_blank" rel="noopener noreferrer">@youngkush0147s</a></li>
+      </ul>
+
+      <h2>Consent &amp; Policy Updates</h2>
+      <p>
+        By using this website, you consent to this Privacy Policy. We may update this policy from time to time.
+        Any changes will be posted on this page with an updated "Last updated" date.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
