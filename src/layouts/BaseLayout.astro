@@ -23,6 +23,15 @@ const {
 const fullTitle = title.includes(SITE.name) ? title : `${title} | ${SITE.name}`;
 const imageUrl = image.startsWith('http') ? image : new URL(image, SITE.url).toString();
 const jsonLdArray = !jsonLd ? [] : Array.isArray(jsonLd) ? jsonLd : [jsonLd];
+const orgLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: SITE.name,
+  url: SITE.url,
+  logo: new URL('/favicon.svg', SITE.url).toString(),
+  sameAs: [SITE.youtubeChannelUrl, SITE.social.instagram, SITE.social.tiktok]
+};
+const rssUrl = new URL('/rss.xml', SITE.url).toString();
 ---
 <!doctype html>
 <html lang="en">
@@ -32,12 +41,13 @@ const jsonLdArray = !jsonLd ? [] : Array.isArray(jsonLd) ? jsonLd : [jsonLd];
     <meta name="generator" content={Astro.generator} />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    <meta name="author" content={SITE.author} />
     <meta name="robots" content={noindex ? 'noindex,nofollow' : 'max-image-preview:large, max-snippet:-1, max-video-preview:-1'} />
     {SITE.googleSiteVerification && <meta name="google-site-verification" content={SITE.googleSiteVerification} />}
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <link rel="alternate" type="application/rss+xml" title={SITE.title} href={new URL('/rss.xml', SITE.url)} />
+    <link rel="alternate" type="application/rss+xml" title={SITE.title} href={rssUrl} />
 
     <meta property="og:site_name" content={SITE.name} />
     <meta property="og:type" content={type} />
@@ -49,12 +59,13 @@ const jsonLdArray = !jsonLd ? [] : Array.isArray(jsonLd) ? jsonLd : [jsonLd];
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={imageUrl} />
-    <meta name="theme-color" content="#0a0b10" />
+    <meta name="theme-color" content="#070910" />
 
     {SITE.adsensePublisherId && (
       <script async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${SITE.adsensePublisherId}`} crossorigin="anonymous"></script>
     )}
 
+    <script type="application/ld+json" set:html={JSON.stringify(orgLd)} />
     {jsonLdArray.map((obj) => (
       <script type="application/ld+json" set:html={JSON.stringify(obj)} />
     ))}
@@ -83,6 +94,26 @@ const jsonLdArray = !jsonLd ? [] : Array.isArray(jsonLd) ? jsonLd : [jsonLd];
       <slot />
     </main>
 
+    <section class="updates-band" aria-labelledby="updates-heading">
+      <div class="wrap updates-band-inner">
+        <div>
+          <p class="eyebrow">Stay in the loop</p>
+          <h2 id="updates-heading">Get Young Network updates</h2>
+          <p class="muted">New releases, techno guides, and life tips — straight to your feed.</p>
+        </div>
+        <div class="updates-actions">
+          <a class="btn primary" href="/rss.xml">Open RSS Feed</a>
+          <button class="btn btn-ghost" type="button" data-copy-feed data-feed={rssUrl}>Copy Feed URL</button>
+          <span class="share-status" role="status" aria-live="polite" data-feed-status></span>
+        </div>
+        <div class="updates-socials" aria-label="Social links">
+          <a href={SITE.social.youtube} target="_blank" rel="noopener noreferrer">YouTube</a>
+          <a href={SITE.social.tiktok} target="_blank" rel="noopener noreferrer">TikTok</a>
+          <a href={SITE.social.instagram} target="_blank" rel="noopener noreferrer">Instagram</a>
+        </div>
+      </div>
+    </section>
+
     <footer class="site-footer">
       <div class="wrap footer-grid">
         <div>
@@ -101,6 +132,7 @@ const jsonLdArray = !jsonLd ? [] : Array.isArray(jsonLd) ? jsonLd : [jsonLd];
             <li><a href="/techno/">Techno</a></li>
             <li><a href="/life-tips/">Life Tips</a></li>
             <li><a href="/videos/">Videos</a></li>
+            <li><a href="/top-anime/">Top 5 Anime</a></li>
           </ul>
         </div>
         <div>
@@ -119,14 +151,77 @@ const jsonLdArray = !jsonLd ? [] : Array.isArray(jsonLd) ? jsonLd : [jsonLd];
       </div>
     </footer>
 
+    <button class="back-to-top" type="button" data-back-to-top aria-label="Back to top" aria-hidden="true">
+      <span aria-hidden="true">↑</span>
+    </button>
+
     <script>
-      const btn = document.querySelector('.menu-toggle');
-      const nav = document.getElementById('nav-links');
-      btn?.addEventListener('click', () => {
-        const open = btn.getAttribute('aria-expanded') === 'true';
-        btn.setAttribute('aria-expanded', String(!open));
-        nav?.classList.toggle('open', !open);
-      });
+      (() => {
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const btn = document.querySelector('.menu-toggle');
+        const nav = document.getElementById('nav-links');
+        const closeMenu = (restoreFocus = false) => {
+          if (!btn || !nav) return;
+          btn.setAttribute('aria-expanded', 'false');
+          nav.classList.remove('open');
+          document.body.classList.remove('menu-open');
+          if (restoreFocus) btn.focus();
+        };
+        const openMenu = () => {
+          if (!btn || !nav) return;
+          btn.setAttribute('aria-expanded', 'true');
+          nav.classList.add('open');
+          document.body.classList.add('menu-open');
+        };
+        btn?.addEventListener('click', () => {
+          const open = btn.getAttribute('aria-expanded') === 'true';
+          if (open) closeMenu(false); else openMenu();
+        });
+        nav?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => closeMenu(false)));
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && btn?.getAttribute('aria-expanded') === 'true') closeMenu(true);
+        });
+        window.addEventListener('resize', () => { if (window.innerWidth > 860) closeMenu(false); });
+
+        // RSS copy
+        const feedBtn = document.querySelector('[data-copy-feed]');
+        const feedStatus = document.querySelector('[data-feed-status]');
+        const setFeedStatus = (msg) => { if (feedStatus) { feedStatus.textContent = msg; setTimeout(() => { if (feedStatus.textContent === msg) feedStatus.textContent = ''; }, 2400); } };
+        feedBtn?.addEventListener('click', async () => {
+          const url = feedBtn.getAttribute('data-feed') || location.origin + '/rss.xml';
+          try { await navigator.clipboard.writeText(url); setFeedStatus('Feed URL copied.'); }
+          catch {
+            const ta = document.createElement('textarea'); ta.value = url; ta.setAttribute('readonly',''); ta.style.position='absolute'; ta.style.left='-9999px';
+            document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); setFeedStatus('Feed URL copied.');
+          }
+        });
+
+        // Back to top
+        const topBtn = document.querySelector('[data-back-to-top]');
+        const toggleTop = () => {
+          const show = window.scrollY > window.innerHeight;
+          topBtn?.classList.toggle('show', show);
+          topBtn?.setAttribute('aria-hidden', String(!show));
+        };
+        window.addEventListener('scroll', toggleTop, { passive: true });
+        toggleTop();
+        topBtn?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }));
+
+        // Reveal on scroll (skip if reduced motion)
+        const items = Array.from(document.querySelectorAll('[data-reveal]'));
+        if (reduce || !('IntersectionObserver' in window)) {
+          items.forEach((el) => el.classList.add('is-visible'));
+        } else {
+          const io = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) { entry.target.classList.add('is-visible'); io.unobserve(entry.target); }
+            });
+          }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+          items.forEach((el) => { el.classList.add('will-reveal'); io.observe(el); });
+        }
+      })();
     </script>
   </body>
 </html>
+
+

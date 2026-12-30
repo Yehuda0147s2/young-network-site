@@ -1,0 +1,25 @@
+---
+import YouTubeEmbed from './YouTubeEmbed.astro';
+import type { FeaturedVideo } from '../consts';
+
+interface Props {
+  video: FeaturedVideo;
+}
+const { video } = Astro.props;
+const duration = video.durationLabel || 'Video';
+---
+<article class="video-card" data-reveal>
+  <div class="video-card-media">
+    <YouTubeEmbed videoId={video.id} title={video.title} thumbnailUrl={video.thumbnailUrl} class="video-card-embed" />
+    <span class="duration-pill" aria-label={`Duration ${duration}`}>{duration}</span>
+  </div>
+  <div class="video-card-body">
+    <p class="eyebrow">Featured video</p>
+    <h3 class="video-card-title" dir="auto">{video.title}</h3>
+    <div class="btn-row">
+      <a class="btn btn-watch" href={video.watchUrl} target="_blank" rel="noopener noreferrer" aria-label={`Watch ${video.title} on YouTube`}>
+        <span aria-hidden="true">▶</span> Watch
+      </a>
+    </div>
+  </div>
+</article>

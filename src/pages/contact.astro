@@ -2,13 +2,13 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE } from '../consts';
 ---
-<BaseLayout title="Contact" description="Contact Young Network for collaborations, music, content, and privacy inquiries." canonical={new URL('/contact/', SITE.url).toString()}>
+<BaseLayout title="Contact" description="Contact Young Network for collaborations, music, content, corrections, and privacy inquiries." canonical={new URL('/contact/', SITE.url).toString()}>
   <section class="page-hero">
     <div class="wrap">
       <p class="breadcrumbs"><a href="/">Home</a> / <span>Contact</span></p>
       <p class="eyebrow">Contact</p>
       <h1>Get in touch</h1>
-      <p class="lead">For general inquiries, collaborations, music/content questions, or privacy-related requests - reach out through the channels below.</p>
+      <p class="lead">For general inquiries, collaborations, music/content questions, corrections, or privacy-related requests - reach out through the channels below.</p>
     </div>
   </section>
 
@@ -32,6 +32,15 @@ import { SITE } from '../consts';
           )}
           <p style="margin-top:1rem;" class="muted">For privacy questions, see our <a href="/privacy/">Privacy Policy</a>.</p>
         </div>
+      </div>
+      <div class="card" style="padding:1.25rem; margin-top:1rem;">
+        <h2 style="font-size:1.3rem;">Corrections, tips & scam reports</h2>
+        <p class="muted" style="margin-bottom:.5rem;">We take accuracy seriously. If something needs a correction, or you have a consumer-safety tip (links/screenshots/domain details help), contact us by email or DM.</p>
+        <ul style="margin:0; padding-left:1.1rem;">
+          <li>Include the page URL and what should be corrected.</li>
+          <li>For scam alerts, include verifiable evidence (domain, checkout URL, screenshots, dates).</li>
+          <li>We update posts with a visible "Updated" date when facts change.</li>
+        </ul>
       </div>
     </div>
   </section>

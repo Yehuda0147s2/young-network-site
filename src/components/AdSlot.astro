@@ -29,7 +29,7 @@ const enabled = Boolean(SITE.adsensePublisherId && slot);
       data-ad-slot={slot}
       data-ad-format={format}
       data-full-width-responsive={responsive ? 'true' : 'false'}
-      {...(layout ? { 'data-ad-layout': layout } : {})}
+      data-ad-layout={layout || undefined}
     ></ins>
     <script is:inline>(adsbygoogle = window.adsbygoogle || []).push({});</script>
   </aside>

@@ -3,22 +3,34 @@ import type { CollectionEntry } from 'astro:content';
 
 interface Props {
   post: CollectionEntry<'posts'>;
+  showMeta?: boolean;
 }
-const { post } = Astro.props;
-const { title, description, heroImage, heroImageAlt, category, publishDate, author } = post.data;
+const { post, showMeta = true } = Astro.props;
+const { title, description, heroImage, heroImageAlt, category, publishDate, author, format, series, readingTime, featured } = post.data;
 const dateLabel = publishDate.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+const words = (post.body || '').trim().split(/\s+/).filter(Boolean).length;
+const minutes = readingTime ?? Math.max(1, Math.round(words / 220));
+const formatLabel = format ? format.charAt(0).toUpperCase() + format.slice(1) : null;
 ---
-<article class="card">
+<article class="card post-card" data-format={format || 'all'} data-minutes={minutes} data-date={publishDate.valueOf()} data-reveal>
   <a href={`/posts/${post.slug}/`} class="card-media" aria-label={title}>
     <img src={heroImage} alt={heroImageAlt} loading="lazy" decoding="async" width="1200" height="675" />
   </a>
   <div class="card-body">
-    <span class={`pill ${category}`}>{category.replace('-', ' ')}</span>
-    <h3><a href={`/posts/${post.slug}/`} style="color:inherit">{title}</a></h3>
-    <p>{description}</p>
-    <div class="meta">
-      <span>By {author}</span>
-      <time datetime={publishDate.toISOString()}>{dateLabel}</time>
+    <div class="card-badges">
+      <span class={`pill ${category}`}>{category.replace('-', ' ')}</span>
+      {featured && <span class="pill featured-pill">Featured</span>}
+      {formatLabel && <span class="pill format-pill">{formatLabel}</span>}
+      {series && <span class="pill series-pill" title={series}>{series}</span>}
     </div>
+    <h3 dir="auto"><a href={`/posts/${post.slug}/`} style="color:inherit">{title}</a></h3>
+    <p dir="auto">{description}</p>
+    {showMeta && (
+      <div class="meta">
+        <span>By {author}</span>
+        <time datetime={publishDate.toISOString()}>{dateLabel}</time>
+        <span>{minutes} min read</span>
+      </div>
+    )}
   </div>
 </article>

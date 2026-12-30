@@ -18,7 +18,52 @@ const posts = (await getCollection('posts', ({ data }) => !data.draft && data.ca
   </section>
   <section class="section">
     <div class="wrap">
-      {posts.length ? <div class="grid grid-3">{posts.map((post) => <PostCard post={post} />)}</div> : <p class="empty">No posts yet. Add a Markdown file in <code>src/content/posts</code> with <code>category: "life-tips"</code>.</p>}
+      <div class="filter-bar" data-filter-root>
+        <div class="filter-group" role="group" aria-label="Filter by format">
+          <button class="filter-btn active" data-filter="all" type="button">All</button>
+          <button class="filter-btn" data-filter="guide" type="button">Guides</button>
+          <button class="filter-btn" data-filter="video" type="button">Videos</button>
+          <button class="filter-btn" data-filter="alert" type="button">Alerts</button>
+          <button class="filter-btn" data-filter="mix" type="button">Mixes</button>
+        </div>
+        <label class="sort-label">Sort
+          <select class="sort-select" data-sort>
+            <option value="newest">Newest</option>
+            <option value="shortest">Shortest read</option>
+          </select>
+        </label>
+      </div>
+      {posts.length ? (
+        <div class="grid grid-3" data-post-grid>
+          {posts.map((post) => <PostCard post={post} />)}
+        </div>
+      ) : <p class="empty">No posts yet. Add a Markdown file in <code>src/content/posts</code> with <code>category: "life-tips"</code>.</p>}
+      <p class="empty filter-empty" data-filter-empty hidden>No posts match this filter yet.</p>
     </div>
   </section>
 </BaseLayout>
+<script>
+  document.querySelectorAll('[data-filter-root]').forEach((root) => {
+    const grid = root.parentElement?.querySelector('[data-post-grid]');
+    if (!grid) return;
+    const cards = Array.from(grid.children);
+    const empty = root.parentElement?.querySelector('[data-filter-empty]');
+    const buttons = Array.from(root.querySelectorAll('[data-filter]'));
+    const sort = root.querySelector('[data-sort]');
+    let filter = 'all';
+    const apply = () => {
+      let visible = cards.filter((card) => filter === 'all' || card.dataset.format === filter);
+      const mode = sort?.value || 'newest';
+      visible.sort((a,b) => mode === 'shortest' ? (Number(a.dataset.minutes)-Number(b.dataset.minutes)) : (Number(b.dataset.date)-Number(a.dataset.date)));
+      cards.forEach((c) => c.style.display = 'none');
+      visible.forEach((c) => { c.style.display=''; grid.appendChild(c); });
+      if (empty) empty.hidden = visible.length !== 0;
+    };
+    buttons.forEach((btn) => btn.addEventListener('click', () => {
+      filter = btn.dataset.filter || 'all';
+      buttons.forEach((b) => b.classList.toggle('active', b === btn));
+      apply();
+    }));
+    sort?.addEventListener('change', apply);
+  });
+</script>

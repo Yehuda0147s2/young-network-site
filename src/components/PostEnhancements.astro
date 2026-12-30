@@ -1,0 +1,53 @@
+---
+interface Highlight { timestamp?: string; note: string }
+interface Props {
+  tldr?: string[];
+  checklist?: string[];
+  gear?: string[];
+  videoSummary?: string;
+  highlights?: Highlight[];
+  hasVideo?: boolean;
+}
+const { tldr, checklist, gear, videoSummary, highlights, hasVideo } = Astro.props;
+const hasHighlights = Boolean((highlights && highlights.length) || videoSummary);
+---
+{tldr && tldr.length > 0 && (
+  <section class="post-block tldr-box" aria-labelledby="tldr-heading">
+    <p class="eyebrow" id="tldr-heading">TL;DR / Key Takeaways</p>
+    <ul class="tldr-list">
+      {tldr.map((item) => <li>{item}</li>)}
+    </ul>
+  </section>
+)}
+
+{hasVideo && hasHighlights && (
+  <details class="post-block video-highlights">
+    <summary><span class="eyebrow" style="margin:0;">Video Highlights & Summary</span><span class="muted" style="font-size:.9rem;"> (toggle)</span></summary>
+    <div class="video-highlights-body">
+      {videoSummary && <p>{videoSummary}</p>}
+      {highlights && highlights.length > 0 && (
+        <ul class="highlights-list">
+          {highlights.map((h) => <li>{h.timestamp && <strong class="hl-time">{h.timestamp}</strong>} <span>{h.note}</span></li>)}
+        </ul>
+      )}
+    </div>
+  </details>
+)}
+
+{checklist && checklist.length > 0 && (
+  <section class="post-block checklist-box" aria-labelledby="checklist-heading">
+    <p class="eyebrow" id="checklist-heading">Actionable Checklist</p>
+    <ul class="checklist">
+      {checklist.map((item) => <li><span class="check-icon" aria-hidden="true">✓</span><span>{item}</span></li>)}
+    </ul>
+  </section>
+)}
+
+{gear && gear.length > 0 && (
+  <section class="post-block gear-box" aria-labelledby="gear-heading">
+    <p class="eyebrow" id="gear-heading">Gear / Tools Used</p>
+    <ul class="gear-list">
+      {gear.map((item) => <li>{item}</li>)}
+    </ul>
+  </section>
+)}

@@ -3,6 +3,8 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import YouTubeEmbed from '../../components/YouTubeEmbed.astro';
 import AdSlot from '../../components/AdSlot.astro';
+import PostCard from '../../components/PostCard.astro';
+import PostEnhancements from '../../components/PostEnhancements.astro';
 import { SITE } from '../../consts';
 
 export async function getStaticPaths() {
@@ -13,11 +15,20 @@ export async function getStaticPaths() {
 interface Props { post: CollectionEntry<'posts'> }
 const { post } = Astro.props;
 const { Content } = await post.render();
-const { title, description, publishDate, updatedDate, author, heroImage, heroImageAlt, heroImageWidth, heroImageHeight, category, tags, videoId } = post.data;
+const { title, description, publishDate, updatedDate, author, heroImage, heroImageAlt, heroImageWidth, heroImageHeight, category, tags, videoId, format, series, readingTime, tldr, checklist, gear, videoSummary, highlights } = post.data;
 const canonical = new URL(`/posts/${post.slug}/`, SITE.url).toString();
 const imageUrl = heroImage.startsWith('http') ? heroImage : new URL(heroImage, SITE.url).toString();
 const dateLabel = publishDate.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
 const updatedLabel = updatedDate?.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+const words = (post.body || '').trim().split(/\s+/).filter(Boolean).length;
+const minutes = readingTime ?? Math.max(1, Math.round(words / 220));
+const formatLabel = format ? format.charAt(0).toUpperCase() + format.slice(1) : null;
+
+const allPosts = (await getCollection('posts', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf());
+const sameSeries = series ? allPosts.filter((p) => p.slug !== post.slug && p.data.series === series) : [];
+const related = (sameSeries.length ? sameSeries : allPosts.filter((p) => p.slug !== post.slug && p.data.category === category)).slice(0, 3);
+const relatedHeading = series && sameSeries.length ? 'Next in this series' : 'Related posts';
 
 const articleLd = {
   '@context': 'https://schema.org',
@@ -31,14 +42,15 @@ const articleLd = {
   publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url, logo: { '@type': 'ImageObject', url: new URL('/favicon.svg', SITE.url).toString() }, sameAs: [SITE.youtubeChannelUrl, SITE.social.instagram, SITE.social.tiktok] },
   mainEntityOfPage: canonical,
   articleSection: category,
-  keywords: tags.join(', ')
+  keywords: tags.join(', '),
+  timeRequired: `PT${minutes}M`
 };
 
 const videoLd = videoId ? {
   '@context': 'https://schema.org',
   '@type': 'VideoObject',
   name: title,
-  description,
+  description: videoSummary || description,
   thumbnailUrl: [`https://i.ytimg.com/vi/${videoId}/maxresdefault.jpg`, `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`],
   uploadDate: publishDate.toISOString(),
   embedUrl: `https://www.youtube-nocookie.com/embed/${videoId}`,
@@ -50,16 +62,27 @@ const videoLd = videoId ? {
 const jsonLd = videoLd ? [articleLd, videoLd] : [articleLd];
 ---
 <BaseLayout title={title} description={description} image={heroImage} type="article" canonical={canonical} jsonLd={jsonLd}>
+  <div class="reading-progress" aria-hidden="true"><span class="reading-progress-bar" data-reading-progress></span></div>
   <article class="article-hero">
     <div class="article-wrap">
-      <p class="breadcrumbs"><a href="/">Home</a> / <a href={`/${category}/`}>{category.replace('-', ' ')}</a> / <span>{title}</span></p>
-      <p class="eyebrow">{category.replace('-', ' ')}</p>
-      <h1>{title}</h1>
-      <p class="lead">{description}</p>
+      <p class="breadcrumbs" dir="auto"><a href="/">Home</a> / <a href={`/${category}/`}>{category.replace('-', ' ')}</a> / <span dir="auto">{title}</span></p>
+      <div class="card-badges" style="margin-bottom:.75rem;">
+        <span class={`pill ${category}`}>{category.replace('-', ' ')}</span>
+        {formatLabel && <span class="pill format-pill">{formatLabel}</span>}
+        {series && <span class="pill series-pill">{series}</span>}
+      </div>
+      <h1 dir="auto">{title}</h1>
+      <p class="lead" dir="auto">{description}</p>
       <div class="article-meta">
         <span>By <a href="/about/">{author}</a></span>
         <time datetime={publishDate.toISOString()}>Published {dateLabel}</time>
         {updatedDate && <time datetime={updatedDate.toISOString()}>Updated {updatedLabel}</time>}
+        <span>{minutes} min read</span>
+      </div>
+      <div class="share-row">
+        <button class="btn btn-share" type="button" data-copy-link data-url={canonical} data-title={title}>Copy link</button>
+        <button class="btn btn-share btn-share-alt" type="button" data-share-link data-url={canonical} data-title={title}>Share</button>
+        <span class="share-status" role="status" aria-live="polite" data-share-status></span>
       </div>
 
       {videoId && <div style="margin: 1rem 0 1.25rem;"><YouTubeEmbed videoId={videoId} title={title} /></div>}
@@ -67,17 +90,79 @@ const jsonLd = videoLd ? [articleLd, videoLd] : [articleLd];
     </div>
   </article>
 
-  <div class="article-wrap prose">
+  <div class="article-wrap prose" data-article-body dir="auto">
     <AdSlot slot={SITE.adsenseSlots.post} label="Advertisement" />
+    <PostEnhancements tldr={tldr} checklist={undefined} gear={undefined} videoSummary={videoSummary} highlights={highlights} hasVideo={Boolean(videoId)} />
     <Content />
+    <PostEnhancements tldr={undefined} checklist={checklist} gear={gear} hasVideo={false} />
 
     <AdSlot slot={SITE.adsenseSlots.post} label="Advertisement" />
     <aside class="author-box">
       <div class="author-avatar">YN</div>
       <div>
         <strong>{author}</strong>
-        <p>Young Network creates music, techno culture content, and practical life tips. <a href={SITE.youtubeChannelUrl} target="_blank" rel="noopener noreferrer">Watch on YouTube</a>.</p>
+        <p>Young Network creates music, techno culture content, and practical life tips. <a href={SITE.youtubeChannelUrl} target="_blank" rel="noopener noreferrer">Watch on YouTube</a>. <a href="/rss.xml">Subscribe via RSS</a>.</p>
       </div>
     </aside>
+
+    {related.length > 0 && (
+      <section class="related-posts" aria-labelledby="related-heading">
+        <div class="section-head" style="margin-top:2rem;">
+          <div>
+            <p class="eyebrow">{series && sameSeries.length ? 'Series' : 'Keep reading'}</p>
+            <h2 id="related-heading" style="font-size:1.5rem;">{relatedHeading}</h2>
+          </div>
+        </div>
+        <div class="grid grid-2">
+          {related.map((p) => <PostCard post={p} />)}
+        </div>
+      </section>
+    )}
   </div>
 </BaseLayout>
+
+<script>
+  (() => {
+    const bar = document.querySelector('[data-reading-progress]');
+    const article = document.querySelector('[data-article-body]');
+    const copyBtn = document.querySelector('[data-copy-link]');
+    const shareBtn = document.querySelector('[data-share-link]');
+    const status = document.querySelector('[data-share-status]');
+    const setStatus = (msg) => { if (status) { status.textContent = msg; setTimeout(() => { if (status.textContent === msg) status.textContent = ''; }, 2400); } };
+    const copy = async (url) => {
+      try {
+        await navigator.clipboard.writeText(url);
+        setStatus('Link copied.');
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = url; ta.setAttribute('readonly',''); ta.style.position='absolute'; ta.style.left='-9999px';
+        document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
+        setStatus('Link copied.');
+      }
+    };
+    if (copyBtn) copyBtn.addEventListener('click', () => copy(copyBtn.dataset.url || location.href));
+    if (shareBtn) {
+      if (!navigator.share) { shareBtn.style.display = 'none'; }
+      else shareBtn.addEventListener('click', async () => {
+        try { await navigator.share({ title: shareBtn.dataset.title || document.title, url: shareBtn.dataset.url || location.href }); setStatus('Shared.'); }
+        catch (e) { if (e && e.name !== 'AbortError') setStatus('Could not share.'); }
+      });
+    }
+    if (bar && article) {
+      let ticking = false;
+      const update = () => {
+        ticking = false;
+        const rect = article.getBoundingClientRect();
+        const start = window.scrollY + rect.top - window.innerHeight * 0.2;
+        const end = start + article.offsetHeight - window.innerHeight * 0.6;
+        const total = Math.max(1, end - start);
+        const pct = Math.min(1, Math.max(0, (window.scrollY - start) / total));
+        bar.style.transform = `scaleX(${pct})`;
+      };
+      const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll);
+      update();
+    }
+  })();
+</script>

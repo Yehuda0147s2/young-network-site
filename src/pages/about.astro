@@ -16,7 +16,7 @@ const personLd = {
   }
 };
 ---
-<BaseLayout title="About" description="About Young Network — music, techno culture, and life tips from an independent creator." canonical={new URL('/about/', SITE.url).toString()} jsonLd={personLd}>
+<BaseLayout title="About" description="About Young Network - music, techno culture, and life tips from an independent creator." canonical={new URL('/about/', SITE.url).toString()} jsonLd={personLd}>
   <section class="page-hero">
     <div class="wrap">
       <p class="breadcrumbs"><a href="/">Home</a> / <span>About</span></p>
@@ -37,18 +37,23 @@ const personLd = {
       </div>
 
       <div class="prose" style="padding-bottom:0;">
-        <h2>What you’ll find here</h2>
+        <h2>What you'll find here</h2>
         <p><strong>Music & Techno:</strong> releases, mixes, production notes, and culture around electronic sound.</p>
         <p><strong>Life Tips:</strong> real-world habits, mindset, focus, and creator routines that actually help.</p>
 
         <h2>Why trust this site</h2>
-        <p>Every article includes a visible author, publish date, and update date when changed. We aim for clear, useful, experience-based content — no empty clickbait.</p>
+        <p>Every article includes a visible author, publish date, and update date when changed. We aim for clear, useful, experience-based content - no empty clickbait.</p>
+
+        <h2>Editorial standards (including scam/watchdog alerts)</h2>
+        <p>When we publish scam or consumer-safety alerts, we label them clearly and focus on verifiable red flags (domain/checkout behavior, unrealistic claims, pressure tactics). We do not guess identities or make accusations we cannot support. Alerts are educational and should be double-checked before you act.</p>
+        <p><strong>Corrections & tips:</strong> If you spot an error or have evidence we should review, send it via the <a href="/contact/">Contact page</a>. We review credible reports and update posts with a visible updated date when facts change.</p>
 
         <h2>Connect</h2>
         <ul>
           <li>YouTube: <a href={SITE.youtubeChannelUrl} target="_blank" rel="noopener noreferrer">{SITE.youtubeChannelUrl}</a></li>
           <li>Instagram: <a href={SITE.social.instagram} target="_blank" rel="noopener noreferrer">{SITE.social.instagram}</a></li>
           <li>TikTok: <a href={SITE.social.tiktok} target="_blank" rel="noopener noreferrer">{SITE.social.tiktok}</a></li>
+          <li>RSS: <a href="/rss.xml">{new URL('/rss.xml', SITE.url).toString()}</a></li>
         </ul>
       </div>
     </div>

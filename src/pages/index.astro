@@ -1,16 +1,18 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PostCard from '../components/PostCard.astro';
-import YouTubeEmbed from '../components/YouTubeEmbed.astro';
+import VideoCard from '../components/VideoCard.astro';
 import AdSlot from '../components/AdSlot.astro';
 import { getCollection } from 'astro:content';
-import { SITE, CATEGORIES } from '../consts';
-import { getYouTubeVideos } from '../utils/youtubeFeed';
+import { SITE, CATEGORIES, FEATURED_VIDEOS } from '../consts';
 
 const posts = (await getCollection('posts', ({ data }) => !data.draft))
   .sort((a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf());
-const latest = posts.slice(0, 6);
-const featuredVideos = (await getYouTubeVideos(4)).slice(0, 2);
+const spotlight = posts.find((p) => p.slug === 'independent-artist-music-brand-youtube-shorts-tiktok');
+const latest = posts.filter((p) => p.slug !== spotlight?.slug).slice(0, 6);
+const spotlightWords = (spotlight?.body || '').trim().split(/\s+/).filter(Boolean).length;
+const spotlightMinutes = spotlight?.data.readingTime ?? Math.max(1, Math.round(spotlightWords / 220));
+const spotlightDate = spotlight?.data.publishDate.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
 
 const websiteLd = {
   '@context': 'https://schema.org',
@@ -22,27 +24,68 @@ const websiteLd = {
 };
 ---
 <BaseLayout title={SITE.title} description={SITE.description} image="/images/og-default.svg" jsonLd={websiteLd}>
-  <section class="hero">
+  <section class="hero hero-neon">
+    <div class="hero-glow hero-glow-cyan" aria-hidden="true"></div>
+    <div class="hero-glow hero-glow-magenta" aria-hidden="true"></div>
     <div class="wrap hero-grid">
-      <div>
-        <p class="eyebrow">Young Network</p>
-        <h1>Music, Techno & Life Tips.</h1>
+      <div class="hero-copy">
+        <p class="eyebrow eyebrow-badge"><span class="eyebrow-dot" aria-hidden="true"></span>Young Network / YN</p>
+        <h1 class="hero-title">Music, Techno <span class="text-glow">&amp; Life Tips.</span></h1>
         <p class="lead">A dark, fast home for electronic music culture, techno energy, and practical life lessons for creators. Watch the latest mixes and read articles built for real life.</p>
-        <div class="btn-row">
+        <div class="btn-row hero-actions">
           <a class="btn primary" href={SITE.youtubeChannelUrl} target="_blank" rel="noopener noreferrer">Subscribe on YouTube</a>
-          <a class="btn" href="/videos/">Watch Videos</a>
+          <a class="btn btn-ghost" href="/videos/">Watch Videos</a>
         </div>
       </div>
-      <div class="hero-card">
+      <div class="hero-card hero-panel" data-reveal>
         <p class="eyebrow">Categories</p>
         <h2 style="font-size:1.5rem">Explore the signal</h2>
         <p class="muted">Pick your lane: sound, scene, or life systems.</p>
         <div class="btn-row">
-          {CATEGORIES.map((c) => <a class="btn" href={`/${c.slug}/`}>{c.label}</a>)}
+          {CATEGORIES.map((c) => <a class="btn btn-chip" href={`/${c.slug}/`}>{c.label}</a>)}
         </div>
       </div>
     </div>
   </section>
+
+  <div class="neon-divider" aria-hidden="true"></div>
+
+  {spotlight && (
+    <section class="section-tight">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Spotlight</p>
+            <h2>Featured post</h2>
+          </div>
+        </div>
+        <article class="featured-post" data-reveal>
+          <a class="featured-post-media" href={`/posts/${spotlight.slug}/`} aria-label={spotlight.data.title}>
+            <img src={spotlight.data.heroImage} alt={spotlight.data.heroImageAlt} loading="lazy" decoding="async" width="1200" height="675" />
+          </a>
+          <div class="featured-post-body">
+            <div class="card-badges">
+              <span class={`pill ${spotlight.data.category}`}>{spotlight.data.category.replace('-', ' ')}</span>
+              <span class="pill featured-pill">Featured</span>
+              <span class="pill format-pill">Guide</span>
+            </div>
+            <p class="eyebrow">Creator Growth</p>
+            <h3 class="featured-post-title" dir="auto"><a href={`/posts/${spotlight.slug}/`}>{spotlight.data.title}</a></h3>
+            <p class="muted" dir="auto">{spotlight.data.description}</p>
+            <div class="meta">
+              <time datetime={spotlight.data.publishDate.toISOString()}>{spotlightDate}</time>
+              <span>{spotlightMinutes} min read</span>
+            </div>
+            <div class="btn-row">
+              <a class="btn primary" href={`/posts/${spotlight.slug}/`}>Read the playbook</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  )}
+
+  <div class="neon-divider" aria-hidden="true"></div>
 
   <section class="section-tight">
     <div class="wrap">
@@ -51,18 +94,15 @@ const websiteLd = {
           <p class="eyebrow">Latest from YouTube</p>
           <h2>Watch the channel</h2>
         </div>
-        <a href={SITE.youtubeChannelUrl} target="_blank" rel="noopener noreferrer">All videos →</a>
+        <a class="link-arrow" href={SITE.youtubeChannelUrl} target="_blank" rel="noopener noreferrer">All videos <span aria-hidden="true">→</span></a>
       </div>
       <div class="grid grid-2">
-        {featuredVideos.map((v) => (
-          <div>
-            <YouTubeEmbed videoId={v.id} title={v.title} />
-            <p style="margin:.75rem 0 0; font-weight:600">{v.title}</p>
-          </div>
-        ))}
+        {FEATURED_VIDEOS.map((video) => <VideoCard video={video} />)}
       </div>
     </div>
   </section>
+
+  <div class="neon-divider" aria-hidden="true"></div>
 
   <section class="section">
     <div class="wrap">
@@ -71,7 +111,7 @@ const websiteLd = {
           <p class="eyebrow">Latest articles</p>
           <h2>Fresh from the blog</h2>
         </div>
-        <a href="/music/">Browse categories →</a>
+        <a class="link-arrow" href="/music/">Browse categories <span aria-hidden="true">→</span></a>
       </div>
       <div class="grid grid-3">
         {latest.map((post) => <PostCard post={post} />)}
