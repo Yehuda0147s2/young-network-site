@@ -315,3 +315,25 @@ body.sub-popup-open { overflow: hidden; }
 .tool-steps li:last-child { margin-bottom: 0; }
 @media (max-width: 980px) { .tool-layout { grid-template-columns: 1fr; } .tool-side .hero-card { position: static; } }
 @media (max-width: 640px) { .tool-input-row { flex-direction: column; } .tool-input-row .btn { width: 100%; } }
+
+/* Green status / metrics animations */
+.status-live { display:inline-flex; align-items:center; gap:.55rem; font-weight:700; color:#cfeee0; }
+.status-dot { width:10px; height:10px; border-radius:50%; background:#39ff8f; box-shadow: 0 0 0 4px rgba(57,255,143,.12), 0 0 18px rgba(57,255,143,.75); position:relative; flex:0 0 auto; }
+.status-dot::after { content:""; position:absolute; inset:-6px; border-radius:50%; border:1px solid rgba(57,255,143,.55); animation: statusPulse 1.8s ease-out infinite; }
+@keyframes statusPulse { 0% { transform: scale(.6); opacity:.9; } 100% { transform: scale(2.2); opacity:0; } }
+
+.metrics-strip { display:grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: .9rem; margin-top: 1.25rem; }
+.metric-card { background: rgba(255,255,255,.03); border:1px solid rgba(57,255,143,.16); border-radius: 14px; padding: .9rem 1rem; min-width:0; }
+.metric-label { display:flex; align-items:center; justify-content:space-between; gap:.75rem; color: var(--muted); font-size:.82rem; margin-bottom:.35rem; }
+.metric-value { font-size: 1.35rem; font-weight: 900; color: #effff7; line-height:1.1; }
+.metric-bar { margin-top:.65rem; height: 7px; border-radius: 999px; background: rgba(255,255,255,.06); overflow:hidden; }
+.metric-bar > span { display:block; height:100%; width: 35%; border-radius:999px; background: linear-gradient(90deg, #19c86a, #7dffbf); box-shadow: 0 0 14px rgba(57,255,143,.45); animation: metricFill 2.4s ease-in-out infinite; }
+.metric-card:nth-child(2) .metric-bar > span { width: 55%; animation-delay: .2s; }
+.metric-card:nth-child(3) .metric-bar > span { width: 72%; animation-delay: .4s; }
+.metric-card:nth-child(4) .metric-bar > span { width: 88%; animation-delay: .6s; }
+@keyframes metricFill { 0%,100% { transform: translateX(-8%); filter: brightness(.95); } 50% { transform: translateX(8%); filter: brightness(1.15); } }
+.metric-delta { color:#7dffbf; font-weight:800; font-size:.78rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .status-dot::after, .metric-bar > span { animation: none !important; }
+}
