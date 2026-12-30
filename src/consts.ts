@@ -7,6 +7,17 @@ export interface FeaturedVideo {
   thumbnailUrl?: string;
 }
 
+export interface ChannelLink {
+  key: 'yk' | 'yn' | 'uplifting' | 'youngmasterkids' | 'milofriends';
+  shortLabel: string;
+  name: string;
+  handle: string;
+  url: string;
+  subscribeUrl: string;
+  description: string;
+  accent: string;
+}
+
 export const SITE = {
   name: 'Young Network',
   title: 'Young Network (YN / BrightBolt) - Music, Techno & Life Tips',
@@ -29,6 +40,59 @@ export const SITE = {
     tiktok: 'https://www.tiktok.com/@youngkush0147s'
   }
 };
+
+export const CHANNELS: ChannelLink[] = [
+  {
+    key: 'yn',
+    shortLabel: 'YN',
+    name: 'Young Network Official',
+    handle: '@YoungNetworkOfficial',
+    url: 'https://www.youtube.com/@YoungNetworkOfficial',
+    subscribeUrl: 'https://www.youtube.com/@YoungNetworkOfficial?sub_confirmation=1',
+    description: 'Music, techno culture, visuals, and creator updates from the Young Network hub.',
+    accent: '#22f3ff'
+  },
+  {
+    key: 'yk',
+    shortLabel: 'YK',
+    name: 'Ultra YoungKush',
+    handle: '@UltraYoungKush',
+    url: 'https://www.youtube.com/channel/UC3oZiJ7KByUfNI-G19pa8yA',
+    subscribeUrl: 'https://www.youtube.com/channel/UC3oZiJ7KByUfNI-G19pa8yA?sub_confirmation=1',
+    description: 'YoungKush music, GTA stories, anime visuals, and high-energy creative drops.',
+    accent: '#ff2ea6'
+  },
+  {
+    key: 'uplifting',
+    shortLabel: 'Uplifting',
+    name: 'TheBrightBolt (Uplifting)',
+    handle: '@TheBrightBolt',
+    url: 'https://www.youtube.com/@TheBrightBolt',
+    subscribeUrl: 'https://www.youtube.com/@TheBrightBolt?sub_confirmation=1',
+    description: 'Feel-good moments, positive stories, and uplifting energy across the YOUNG NETWORK creator network.',
+    accent: '#7dffbf'
+  },
+  {
+    key: 'youngmasterkids',
+    shortLabel: 'Kids',
+    name: 'YoungMaster Kids',
+    handle: '@YoungMasterKids',
+    url: 'https://www.youtube.com/@YoungMasterKids',
+    subscribeUrl: 'https://www.youtube.com/@YoungMasterKids?sub_confirmation=1',
+    description: 'Fun, kid-friendly videos and learning moments for younger viewers.',
+    accent: '#ffd166'
+  },
+  {
+    key: 'milofriends',
+    shortLabel: 'Milo',
+    name: 'Milo Friends Learning',
+    handle: '@MiloFriendsLearning-u5t',
+    url: 'https://www.youtube.com/@MiloFriendsLearning-u5t',
+    subscribeUrl: 'https://www.youtube.com/@MiloFriendsLearning-u5t?sub_confirmation=1',
+    description: 'Friendly learning videos and educational content made for kids and families.',
+    accent: '#7c5cff'
+  }
+];
 
 export const CATEGORIES = [
   { slug: 'music', label: 'Music', description: 'Releases, production, gear and music culture.' },

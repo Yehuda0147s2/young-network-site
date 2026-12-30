@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import { SITE } from '../consts';
+import SubscribePopup from '../components/SubscribePopup.astro';
 
 interface Props {
   title: string;
@@ -85,7 +86,7 @@ const rssUrl = new URL('/rss.xml', SITE.url).toString();
           <a href="/life-tips/">Life Tips</a>
           <a href="/videos/">Videos</a>
           <a href="/about/">About</a>
-          <a class="btn-sub" href={SITE.youtubeChannelUrl} target="_blank" rel="noopener noreferrer">Subscribe</a>
+          <a class="btn-sub" href="/subscribe/">Subscribe</a>
         </nav>
       </div>
     </header>
@@ -141,6 +142,8 @@ const rssUrl = new URL('/rss.xml', SITE.url).toString();
             <li><a href="/about/">About</a></li>
             <li><a href="/contact/">Contact</a></li>
             <li><a href="/privacy/">Privacy Policy</a></li>
+            <li><a href="/subscribe/">Subscribe (All Channels)</a></li>
+            <li><a href="/youtube-growth-guide/">YouTube Growth Guide</a></li>
             <li><a href="/rss.xml">RSS</a></li>
             <li><a href="/sitemap-index.xml">Sitemap</a></li>
           </ul>
@@ -154,6 +157,8 @@ const rssUrl = new URL('/rss.xml', SITE.url).toString();
     <button class="back-to-top" type="button" data-back-to-top aria-label="Back to top" aria-hidden="true">
       <span aria-hidden="true">↑</span>
     </button>
+
+    <SubscribePopup />
 
     <script>
       (() => {

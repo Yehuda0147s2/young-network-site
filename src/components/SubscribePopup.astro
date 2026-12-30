@@ -1,0 +1,106 @@
+---
+import { CHANNELS } from '../consts';
+---
+<div class="sub-popup" data-sub-popup aria-hidden="true">
+  <div class="sub-popup-backdrop" data-sub-popup-close></div>
+  <div class="sub-popup-panel" role="dialog" aria-modal="true" aria-labelledby="sub-popup-title">
+    <div class="sub-popup-head">
+      <div>
+        <p class="eyebrow">Young Network Channels</p>
+        <h2 id="sub-popup-title" class="sub-popup-title">Subscribe &amp; stay connected</h2>
+        <p class="muted sub-popup-copy">Pick a channel and join the journey — music, uplifting vibes, and new kids learning channels.</p>
+      </div>
+      <button class="sub-popup-close" type="button" data-sub-popup-close aria-label="Close subscribe popup">✕</button>
+    </div>
+    <div class="sub-popup-grid">
+      {CHANNELS.map((ch) => (
+        <a class="sub-popup-card" href={ch.subscribeUrl} target="_blank" rel="noopener noreferrer" data-sub-channel={ch.key}>
+          <span class="sub-popup-badge" style={`--ch-accent:${ch.accent}`}>{ch.shortLabel}</span>
+          <span class="sub-popup-name">{ch.name}</span>
+          <span class="sub-popup-handle">{ch.handle}</span>
+          <span class="sub-popup-cta">Subscribe on YouTube</span>
+        </a>
+      ))}
+    </div>
+    <div class="sub-popup-foot">
+      <a class="btn btn-ghost" href="/subscribe/">See all channels</a>
+      <button class="btn" type="button" data-sub-popup-dismiss>Don’t show again</button>
+    </div>
+  </div>
+</div>
+
+<button class="sub-fab" type="button" data-sub-popup-open aria-label="Open subscribe channels popup" aria-haspopup="dialog">
+  <span class="sub-fab-dot" aria-hidden="true"></span>
+  Subscribe
+</button>
+
+<script>
+  (() => {
+    const popup = document.querySelector('[data-sub-popup]');
+    const panel = popup?.querySelector('.sub-popup-panel');
+    const openers = document.querySelectorAll('[data-sub-popup-open]');
+    const closers = popup?.querySelectorAll('[data-sub-popup-close]') || [];
+    const dismissBtn = popup?.querySelector('[data-sub-popup-dismiss]');
+    const storageKey = 'yn_sub_popup_dismissed_v1';
+    const seenKey = 'yn_sub_popup_seen_v1';
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!popup || !panel) return;
+
+    const isDismissed = () => {
+      try { return localStorage.getItem(storageKey) === '1'; } catch { return false; }
+    };
+    const setDismissed = () => { try { localStorage.setItem(storageKey, '1'); } catch {} };
+    const wasSeenRecently = () => {
+      try {
+        const raw = localStorage.getItem(seenKey);
+        if (!raw) return false;
+        const ts = Number(raw);
+        return Number.isFinite(ts) && (Date.now() - ts) < 1000 * 60 * 60 * 24 * 7; // 7 days
+      } catch { return false; }
+    };
+    const markSeen = () => { try { localStorage.setItem(seenKey, String(Date.now())); } catch {} };
+
+    let lastFocus = null;
+    const getFocusable = () => panel.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])');
+    const open = (manual = false) => {
+      if (popup.classList.contains('open')) return;
+      lastFocus = document.activeElement;
+      popup.classList.add('open');
+      popup.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('sub-popup-open');
+      markSeen();
+      const focusables = getFocusable();
+      if (focusables[0]) focusables[0].focus({ preventScroll: true });
+      if (manual) { try { localStorage.removeItem(storageKey); } catch {} }
+    };
+    const close = (restore = true) => {
+      popup.classList.remove('open');
+      popup.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('sub-popup-open');
+      if (restore && lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus({ preventScroll: true });
+    };
+
+    openers.forEach((el) => el.addEventListener('click', () => open(true)));
+    closers.forEach((el) => el.addEventListener('click', () => close(true)));
+    dismissBtn?.addEventListener('click', () => { setDismissed(); close(true); });
+    document.addEventListener('keydown', (e) => {
+      if (!popup.classList.contains('open')) return;
+      if (e.key === 'Escape') { e.preventDefault(); close(true); }
+      if (e.key === 'Tab') {
+        const focusables = Array.from(getFocusable());
+        if (!focusables.length) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
+
+    // Auto-show once per 7 days unless dismissed. Delay so it doesn't fight first paint.
+    if (!isDismissed() && !wasSeenRecently()) {
+      window.setTimeout(() => {
+        if (!isDismissed()) open(false);
+      }, reduce ? 1200 : 2600);
+    }
+  })();
+</script>

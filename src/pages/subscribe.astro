@@ -1,0 +1,90 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE, CHANNELS } from '../consts';
+
+const pageUrl = new URL('/subscribe/', SITE.url).toString();
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: `Subscribe to ${SITE.name} Channels`,
+  description: 'Subscribe to all Young Network YouTube channels: Young Network, Ultra YoungKush, Uplifting, YoungMaster Kids, and Milo Friends Learning.',
+  url: pageUrl
+};
+---
+<BaseLayout
+  title="Subscribe to All Channels"
+  description="Subscribe to all Young Network YouTube channels — YN, YK (Ultra YoungKush), Uplifting, YoungMaster Kids, and Milo Friends Learning."
+  canonical={pageUrl}
+  jsonLd={jsonLd}
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="breadcrumbs"><a href="/">Home</a> / <span>Subscribe</span></p>
+      <p class="eyebrow">All Channels</p>
+      <h1>Subscribe to the Young Network family</h1>
+      <p class="lead">One network, multiple vibes. Follow the channels that match you — music, visuals, uplifting energy, and kids learning.</p>
+      <div class="btn-row">
+        <button class="btn primary" type="button" data-sub-popup-open>Open subscribe popup</button>
+        <a class="btn btn-ghost" href={SITE.social.youtube} target="_blank" rel="noopener noreferrer">Main YouTube Channel</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">YouTube Channels</p>
+          <h2>Pick your channel</h2>
+        </div>
+      </div>
+
+      <div class="channel-grid">
+        {CHANNELS.map((ch) => (
+          <article class="channel-card" style={`--ch-accent:${ch.accent}`}>
+            <div class="channel-card-top">
+              <span class="channel-badge">{ch.shortLabel}</span>
+              <p class="channel-handle">{ch.handle}</p>
+            </div>
+            <h3 class="channel-name">{ch.name}</h3>
+            <p class="muted channel-desc">{ch.description}</p>
+            <div class="btn-row" style="margin-top:auto;">
+              <a class="btn primary" href={ch.subscribeUrl} target="_blank" rel="noopener noreferrer">Subscribe</a>
+              <a class="btn btn-ghost" href={ch.url} target="_blank" rel="noopener noreferrer">Visit channel</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0;">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Creator Guides</p>
+          <h2>Grow your YouTube channel</h2>
+          <p class="muted">Practical guides built for independent creators and small channels.</p>
+        </div>
+      </div>
+      <div class="grid grid-2">
+        <a class="card" href="/youtube-growth-guide/">
+          <div class="card-body">
+            <span class="pill music">Guide</span>
+            <h3>YouTube Growth Guide (2026)</h3>
+            <p>A practical system for titles, thumbnails, watch time, consistency, and turning viewers into subscribers.</p>
+            <span class="link-arrow">Read guide →</span>
+          </div>
+        </a>
+        <a class="card" href="/youtube-shorts-playbook/">
+          <div class="card-body">
+            <span class="pill techno">Playbook</span>
+            <h3>YouTube Shorts Playbook</h3>
+            <p>How to plan hooks, pacing, captions, and posting rhythm so Shorts bring real channel growth.</p>
+            <span class="link-arrow">Read playbook →</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

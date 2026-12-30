@@ -1,0 +1,95 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../consts';
+
+const pageUrl = new URL('/youtube-shorts-playbook/', SITE.url).toString();
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'YouTube Shorts Playbook for Creators',
+  description: 'A practical Shorts playbook: hooks, pacing, captions, posting rhythm, and turning Shorts viewers into subscribers.',
+  url: pageUrl,
+  author: { '@type': 'Organization', name: SITE.name },
+  publisher: { '@type': 'Organization', name: SITE.name }
+};
+---
+<BaseLayout
+  title="YouTube Shorts Playbook"
+  description="A practical YouTube Shorts playbook: hooks, pacing, captions, posting rhythm, and turning Shorts viewers into subscribers."
+  canonical={pageUrl}
+  jsonLd={jsonLd}
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="breadcrumbs"><a href="/">Home</a> / <a href="/subscribe/">Subscribe</a> / <span>YouTube Shorts Playbook</span></p>
+      <p class="eyebrow">Creator Playbook</p>
+      <h1>YouTube Shorts Playbook</h1>
+      <p class="lead">Make Shorts that get watched, replayed, and turned into real subscribers.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap" style="max-width: 920px;">
+      <div class="prose" style="padding-bottom:0;">
+        <p>Shorts are a discovery engine. The goal is not just views — it’s to make the right people watch again, visit your channel, and subscribe. Use this playbook to create repeatable Shorts for music, visuals, and creator content.</p>
+
+        <h2>1) The 3-second rule</h2>
+        <ul>
+          <li><strong>Start in motion.</strong> No logo intro, no “hey guys” warmup.</li>
+          <li><strong>Show the payoff.</strong> The best frame, beat drop, visual, or result goes first.</li>
+          <li><strong>Use on-screen context.</strong> Assume sound-off viewers need to understand instantly.</li>
+        </ul>
+
+        <h2>2) Simple Shorts formats that work</h2>
+        <ul>
+          <li><strong>Hook clip:</strong> best 10–25 seconds of a bigger video.</li>
+          <li><strong>Before/after:</strong> raw idea → final result.</li>
+          <li><strong>One-tip clip:</strong> one useful lesson, one example.</li>
+          <li><strong>Behind the scenes:</strong> process, setup, mistake, fix.</li>
+          <li><strong>Loop moment:</strong> satisfying ending that connects to the start.</li>
+        </ul>
+
+        <h2>3) Pacing & editing</h2>
+        <ul>
+          <li>Cut silence and filler words aggressively.</li>
+          <li>Change visual state every 1–2 seconds (angle, caption, zoom, overlay, scene).</li>
+          <li>Keep captions short and readable (high contrast, safe margins).</li>
+          <li>Use sound intentionally: beat, voice, or effect — not all at once.</li>
+        </ul>
+
+        <h2>4) Caption + title formula</h2>
+        <ul>
+          <li><strong>Title:</strong> clear + curiosity. Example: “Magic Hat | Anime 3D Type Beat Visual (YoungKush) #Shorts”</li>
+          <li><strong>Description:</strong> 1–2 lines about what it is + CTA.</li>
+          <li><strong>Hashtags:</strong> a few relevant tags (brand + niche + format). Avoid spam.</li>
+          <li><strong>CTA:</strong> “Subscribe for more YoungKush visuals / music drops.”</li>
+        </ul>
+
+        <h2>5) Posting rhythm (sustainable)</h2>
+        <ul>
+          <li>Pick a schedule you can keep (e.g., 3–5 Shorts/week).</li>
+          <li>Batch-create: record/edit multiple clips in one session.</li>
+          <li>Reuse winners: new hook, new caption, new angle, same core idea.</li>
+          <li>Track what gets <strong>replays</strong>, <strong>follows</strong>, and <strong>profile visits</strong>.</li>
+        </ul>
+
+        <h2>6) Convert Shorts viewers into subscribers</h2>
+        <ul>
+          <li>Pin a comment with the next video or playlist link.</li>
+          <li>Use channel page playlists for “Start here”.</li>
+          <li>Make series names consistent (so viewers know what to expect).</li>
+          <li>Cross-promote the right channel (YN / YK / Uplifting / Kids channels).</li>
+        </ul>
+
+        <div class="callout" style="margin-top:1.5rem;">
+          <strong>Need the full growth system?</strong>
+          <p class="muted" style="margin:.5rem 0 0;">Pair this with the full YouTube guide and subscribe to all channels.</p>
+          <div class="btn-row">
+            <a class="btn primary" href="/youtube-growth-guide/">Read growth guide</a>
+            <a class="btn btn-ghost" href="/subscribe/">All channels</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

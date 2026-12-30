@@ -1,0 +1,118 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE, CHANNELS } from '../consts';
+
+const pageUrl = new URL('/youtube-growth-guide/', SITE.url).toString();
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'YouTube Growth Guide for Independent Creators (2026)',
+  description: 'A practical YouTube growth guide covering niche, packaging, retention, Shorts, SEO, analytics, and subscriber conversion.',
+  url: pageUrl,
+  author: { '@type': 'Organization', name: SITE.name },
+  publisher: { '@type': 'Organization', name: SITE.name }
+};
+const main = CHANNELS.find((c) => c.key === 'yn');
+---
+<BaseLayout
+  title="YouTube Growth Guide (2026)"
+  description="A practical YouTube growth guide for independent creators: niche, titles, thumbnails, hooks, retention, Shorts, SEO, analytics, and subscriber conversion."
+  canonical={pageUrl}
+  jsonLd={jsonLd}
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="breadcrumbs"><a href="/">Home</a> / <a href="/subscribe/">Subscribe</a> / <span>YouTube Growth Guide</span></p>
+      <p class="eyebrow">Creator Guide</p>
+      <h1>YouTube Growth Guide (2026)</h1>
+      <p class="lead">A practical system for small channels: get clicks, keep attention, earn subscribers, and improve every upload.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap" style="max-width: 920px;">
+      <div class="prose" style="padding-bottom:0;">
+        <p><strong>The best YouTube strategy is simple:</strong> make the right video for the right viewer, package it clearly, deliver on the promise fast, and repeat with small improvements. This guide is built for independent creators (music, visuals, kids content, and creator brands) who want real growth without gimmicks.</p>
+
+        <h2>1) Build a clear channel foundation</h2>
+        <ul>
+          <li><strong>One sentence promise:</strong> “This channel helps <em>[who]</em> get <em>[result/feeling]</em> through <em>[content type]</em>.”</li>
+          <li><strong>Pick 2–3 content pillars.</strong> Example (Young Network): music releases, techno/culture, creator/life tips.</li>
+          <li><strong>Make the next click obvious.</strong> Channel banner, profile image, handle, description, and pinned video should all point to the same promise.</li>
+          <li><strong>Use playlists as paths.</strong> New viewers should binge, not bounce.</li>
+        </ul>
+
+        <h2>2) Win the click (title + thumbnail)</h2>
+        <p>Before anyone watches, YouTube tests the package. Your title and thumbnail should answer: <em>Why this? Why now? Why me?</em></p>
+        <ul>
+          <li><strong>One idea per video.</strong> Don’t cram 3 topics into one title.</li>
+          <li><strong>Use specific words.</strong> “Magic Hat | Anime 3D Type Beat Visual” is clearer than “New Video!!!”.</li>
+          <li><strong>Thumbnail = emotion + clarity.</strong> Big subject, readable contrast, minimal text (0–4 words).</li>
+          <li><strong>Match promise to payoff.</strong> Clickbait without delivery kills retention and trust.</li>
+        </ul>
+
+        <h2>3) Hook fast and protect retention</h2>
+        <p>The first 5–15 seconds decide most of the video’s future. Start with the outcome, not a long intro.</p>
+        <ul>
+          <li><strong>Hook formula:</strong> show the result → set the stakes → promise the path.</li>
+          <li><strong>Cut dead air.</strong> Remove pauses, repeated words, and slow setup.</li>
+          <li><strong>Pattern breaks:</strong> angle changes, captions, B-roll, zooms, sound effects (used with purpose).</li>
+          <li><strong>Pay off early.</strong> Give value before asking for a subscribe.</li>
+        </ul>
+
+        <h2>4) Use Shorts as discovery (not random posts)</h2>
+        <ul>
+          <li>Turn one long video into 3–7 Shorts (hook, tip, moment, behind-the-scenes, result).</li>
+          <li>Make the first frame readable with sound off.</li>
+          <li>Use captions, but keep them clean and high contrast.</li>
+          <li>Post consistently, then double down on formats that get replays and follows.</li>
+        </ul>
+        <p><a href="/youtube-shorts-playbook/">Read the full YouTube Shorts Playbook →</a></p>
+
+        <h2>5) YouTube SEO basics (simple and effective)</h2>
+        <ul>
+          <li><strong>Searchable title:</strong> include the main phrase naturally.</li>
+          <li><strong>First 2 lines of description:</strong> explain the video clearly (this shows in search/snippets).</li>
+          <li><strong>Chapters/timestamps:</strong> help viewers and search understanding for longer videos.</li>
+          <li><strong>Tags are minor.</strong> Use a few accurate tags; don’t spam.</li>
+          <li><strong>Filename + spoken words:</strong> say the topic in the video when natural.</li>
+        </ul>
+
+        <h2>6) Turn viewers into subscribers</h2>
+        <ul>
+          <li><strong>Ask at the right moment:</strong> after a win/value moment, not before you’ve delivered.</li>
+          <li><strong>Give a reason:</strong> “Subscribe for weekly YoungKush visuals/music drops.”</li>
+          <li><strong>Use end screens + pinned comments.</strong> Point to the next best video/playlist.</li>
+          <li><strong>Cross-link channels.</strong> If you run multiple channels, make it easy to find the right one.</li>
+        </ul>
+
+        <h2>7) The weekly improvement loop</h2>
+        <ol>
+          <li>Check <strong>click-through rate</strong> (packaging).</li>
+          <li>Check <strong>first 30 seconds retention</strong> (hook).</li>
+          <li>Check <strong>where viewers drop</strong> (pacing/clarity).</li>
+          <li>Change one thing next upload (title style, hook, length, thumbnail layout, posting time).</li>
+        </ol>
+
+        <h2>Quick checklist before publishing</h2>
+        <ul>
+          <li>[ ] Title is clear and specific</li>
+          <li>[ ] Thumbnail readable on mobile</li>
+          <li>[ ] Strong first 10 seconds</li>
+          <li>[ ] Description first lines explain the value</li>
+          <li>[ ] End screen points to next video/playlist</li>
+          <li>[ ] Pinned comment includes subscribe/next-step link</li>
+        </ul>
+
+        <div class="callout" style="margin-top:1.5rem;">
+          <strong>Subscribe to the Young Network channels</strong>
+          <p class="muted" style="margin:.5rem 0 0;">Support the network and get the right content for you.</p>
+          <div class="btn-row">
+            <a class="btn primary" href="/subscribe/">View all channels</a>
+            {main && <a class="btn btn-ghost" href={main.subscribeUrl} target="_blank" rel="noopener noreferrer">Subscribe to YN</a>}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
