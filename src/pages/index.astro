@@ -4,7 +4,7 @@ import PostCard from '../components/PostCard.astro';
 import VideoCard from '../components/VideoCard.astro';
 import AdSlot from '../components/AdSlot.astro';
 import { getCollection } from 'astro:content';
-import { SITE, CATEGORIES, FEATURED_VIDEOS } from '../consts';
+import { SITE, CATEGORIES, FEATURED_VIDEOS, CHANNELS } from '../consts';
 
 const posts = (await getCollection('posts', ({ data }) => !data.draft))
   .sort((a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf());
@@ -117,6 +117,49 @@ const websiteLd = {
         {latest.map((post) => <PostCard post={post} />)}
       </div>
       <AdSlot slot={SITE.adsenseSlots.home} label="Advertisement" />
+    </div>
+  </section>
+
+  <div class="neon-divider" aria-hidden="true"></div>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Join the network</p>
+          <h2>Subscribe to all channels</h2>
+          <p class="muted">Music, visuals, uplifting content, and kids learning — pick your vibe.</p>
+        </div>
+        <a class="link-arrow" href="/subscribe/">All channels <span aria-hidden="true">→</span></a>
+      </div>
+
+      <div class="metrics-strip" aria-label="Network metrics">
+        <div class="metric-card">
+          <div class="metric-label"><span>Network status</span><span class="status-live"><span class="status-dot" aria-hidden="true"></span>Live</span></div>
+          <div class="metric-value">5 Channels</div>
+          <div class="metric-bar" aria-hidden="true"><span style="width:100%"></span></div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label"><span>Subscribe flow</span><span class="metric-delta">1-click</span></div>
+          <div class="metric-value">Ready</div>
+          <div class="metric-bar" aria-hidden="true"><span></span></div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label"><span>Creator tools</span><span class="metric-delta">Free</span></div>
+          <div class="metric-value">Online</div>
+          <div class="metric-bar" aria-hidden="true"><span></span></div>
+        </div>
+      </div>
+
+      <div class="btn-row" style="margin-top:1.25rem;">
+        {CHANNELS.map((ch) => (
+          <a class="btn btn-ghost" href={ch.subscribeUrl} target="_blank" rel="noopener noreferrer" style={`border-color: color-mix(in srgb, ${ch.accent} 45%, #27314a);`}>
+            <span class="status-dot" aria-hidden="true" style={`width:8px;height:8px;background:${ch.accent};box-shadow:0 0 10px ${ch.accent};`}></span>
+            Subscribe {ch.shortLabel}
+          </a>
+        ))}
+        <a class="btn primary" href="/tools/youtube-subscribe-link-generator/">Make subscribe link</a>
+      </div>
     </div>
   </section>
 </BaseLayout>

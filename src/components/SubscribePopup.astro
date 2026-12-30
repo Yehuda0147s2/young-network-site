@@ -99,8 +99,18 @@ import { CHANNELS } from '../consts';
     // Auto-show once per 7 days unless dismissed. Delay so it doesn't fight first paint.
     if (!isDismissed() && !wasSeenRecently()) {
       window.setTimeout(() => {
-        if (!isDismissed()) open(false);
+        if (!isDismissed() && !wasSeenRecently()) open(false);
       }, reduce ? 1200 : 2600);
+
+      // Smart trigger: also open after meaningful scroll (once).
+      let scrollTriggered = false;
+      const onScroll = () => {
+        if (scrollTriggered || isDismissed() || wasSeenRecently() || popup.classList.contains('open')) return;
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = max > 0 ? (window.scrollY / max) * 100 : 0;
+        if (pct >= 45) { scrollTriggered = true; open(false); window.removeEventListener('scroll', onScroll); }
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
     }
   })();
 </script>

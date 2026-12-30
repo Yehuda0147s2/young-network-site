@@ -229,15 +229,16 @@ const jsonLd = {
           if (outLink) outLink.value = '';
           if (outHtml) outHtml.value = '';
           if (outMd) outMd.value = '';
-          if (preview) { preview.href = '#'; preview.setAttribute('aria-disabled', 'true'); }
+          if (preview) { preview.href = '#'; preview.setAttribute('aria-disabled', 'true'); preview.classList.remove('tool-success'); }
+          [outLink,outHtml,outMd].forEach(el => el?.classList.remove('tool-success'));
           return;
         }
         const subUrl = result.url + '?sub_confirmation=1';
-        const name = (input?.value || '').trim().startsWith('@') ? (input.value.trim()) : 'this channel';
         if (outLink) outLink.value = subUrl;
         if (outHtml) outHtml.value = `<a href="${subUrl}" target="_blank" rel="noopener noreferrer">Subscribe on YouTube</a>`;
         if (outMd) outMd.value = `[Subscribe on YouTube](${subUrl})`;
-        if (preview) { preview.href = subUrl; preview.removeAttribute('aria-disabled'); }
+        if (preview) { preview.href = subUrl; preview.removeAttribute('aria-disabled'); preview.classList.add('tool-success'); }
+        [outLink,outHtml,outMd].forEach(el => el?.classList.add('tool-success'));
       }
 
       btn?.addEventListener('click', generate);
@@ -267,6 +268,7 @@ const jsonLd = {
         const ok = await copyValue(el);
         const old = b.textContent;
         b.textContent = ok ? 'Copied!' : 'Copy failed';
+        if (ok && el) { el.classList.add('tool-success'); setTimeout(() => el.classList.remove('tool-success'), 900); }
         setTimeout(() => { b.textContent = old; }, 1600);
       }));
     })();
