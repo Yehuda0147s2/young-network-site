@@ -1,0 +1,273 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE, CHANNELS } from '../../consts';
+
+const pageUrl = new URL('/tools/youtube-subscribe-link-generator/', SITE.url).toString();
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'Free YouTube Subscribe Link Generator',
+  url: pageUrl,
+  applicationCategory: 'UtilitiesApplication',
+  operatingSystem: 'Web',
+  description: 'Create a YouTube auto-subscribe link with ?sub_confirmation=1 from a channel URL, @handle, or channel ID. Free, client-side tool.',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url }
+};
+---
+<BaseLayout
+  title="Free YouTube Subscribe Link Generator"
+  description="Create a YouTube auto-subscribe link (?sub_confirmation=1) from any channel URL, @handle, or channel ID. Free tool with copy-ready link, HTML, and Markdown."
+  canonical={pageUrl}
+  jsonLd={jsonLd}
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="breadcrumbs"><a href="/">Home</a> / <a href="/tools/">Tools</a> / <span>YouTube Subscribe Link Generator</span></p>
+      <p class="eyebrow">Free Tool</p>
+      <h1>YouTube Subscribe Link Generator</h1>
+      <p class="lead">Turn any YouTube channel URL, @handle, or channel ID into a one-click subscribe link. 100% client-side — no login, no password.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap tool-layout">
+      <div class="tool-card">
+        <div class="tool-card-head">
+          <div>
+            <p class="eyebrow">Generator</p>
+            <h2 style="margin-bottom:.25rem;">Create your auto-subscribe link</h2>
+            <p class="muted">Paste a channel link or @handle. We add <code>?sub_confirmation=1</code> so YouTube shows the subscribe confirmation.</p>
+          </div>
+        </div>
+
+        <label class="tool-label" for="yt-channel-input">Your YouTube channel *</label>
+        <div class="tool-input-row">
+          <input id="yt-channel-input" class="tool-input" type="text" placeholder="@YoungNetworkOfficial or https://www.youtube.com/@YoungNetworkOfficial" autocomplete="off" spellcheck="false" />
+          <button id="yt-generate-btn" class="btn primary" type="button">Generate link</button>
+        </div>
+        <p class="tool-help muted">Supports <code>@handle</code>, <code>/channel/ID</code>, <code>/c/name</code>, <code>/user/name</code>, and full YouTube URLs.</p>
+        <p id="yt-tool-error" class="tool-error" role="status" aria-live="polite"></p>
+
+        <div class="tool-quick">
+          <span class="muted" style="font-size:.88rem; font-weight:700;">Quick pick:</span>
+          <div class="tool-quick-btns">
+            {CHANNELS.map((ch) => (
+              <button type="button" class="tool-chip" data-channel-url={ch.url} data-channel-name={ch.name}>{ch.shortLabel}</button>
+            ))}
+          </div>
+        </div>
+
+        <div class="tool-results" aria-live="polite">
+          <div class="tool-result">
+            <div class="tool-result-head">
+              <label class="tool-label" for="yt-out-link">Subscribe link</label>
+              <button class="btn btn-ghost tool-copy" type="button" data-copy-target="yt-out-link">Copy</button>
+            </div>
+            <input id="yt-out-link" class="tool-input" type="text" readonly placeholder="Your subscribe link will appear here" />
+          </div>
+
+          <div class="tool-result">
+            <div class="tool-result-head">
+              <label class="tool-label" for="yt-out-html">HTML button</label>
+              <button class="btn btn-ghost tool-copy" type="button" data-copy-target="yt-out-html">Copy</button>
+            </div>
+            <textarea id="yt-out-html" class="tool-input tool-textarea" readonly rows="3" placeholder="HTML code will appear here"></textarea>
+          </div>
+
+          <div class="tool-result">
+            <div class="tool-result-head">
+              <label class="tool-label" for="yt-out-md">Markdown</label>
+              <button class="btn btn-ghost tool-copy" type="button" data-copy-target="yt-out-md">Copy</button>
+            </div>
+            <textarea id="yt-out-md" class="tool-input tool-textarea" readonly rows="2" placeholder="Markdown will appear here"></textarea>
+          </div>
+        </div>
+
+        <div class="tool-preview">
+          <p class="tool-label">Preview</p>
+          <a id="yt-preview-btn" class="btn primary" href="#" target="_blank" rel="noopener noreferrer" aria-disabled="true">Subscribe on YouTube</a>
+          <p class="muted" style="margin:.75rem 0 0; font-size:.9rem;">Test in an incognito window if you’re already subscribed.</p>
+        </div>
+      </div>
+
+      <aside class="tool-side">
+        <div class="hero-card">
+          <p class="eyebrow">How it works</p>
+          <ol class="tool-steps">
+            <li><strong>Paste</strong> your channel URL or @handle.</li>
+            <li><strong>Generate</strong> the auto-subscribe link.</li>
+            <li><strong>Copy & share</strong> in descriptions, bios, comments, and websites.</li>
+          </ol>
+        </div>
+        <div class="hero-card" style="margin-top:1rem;">
+          <p class="eyebrow">Best places to use it</p>
+          <ul class="tool-steps" style="list-style:disc;">
+            <li>Video descriptions (top lines)</li>
+            <li>Pinned comments</li>
+            <li>Instagram/TikTok bio</li>
+            <li>Website buttons and popups</li>
+            <li>Email/newsletter signatures</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0;">
+    <div class="wrap" style="max-width: 920px;">
+      <div class="prose" style="padding-bottom:0;">
+        <h2>What is a YouTube auto-subscribe link?</h2>
+        <p>A YouTube auto-subscribe link is your normal channel URL with <code>?sub_confirmation=1</code> added. When someone clicks it, YouTube opens your channel and shows the subscribe confirmation prompt. They still choose to confirm — it’s just one less step.</p>
+
+        <h2>Why use it?</h2>
+        <ul>
+          <li><strong>Less friction:</strong> viewers don’t have to hunt for the Subscribe button.</li>
+          <li><strong>Better CTAs:</strong> perfect for “Subscribe” buttons in bios, descriptions, and websites.</li>
+          <li><strong>Works with handles:</strong> supports modern <code>@handle</code> links and older channel URL formats.</li>
+        </ul>
+
+        <h2>Tips</h2>
+        <ul>
+          <li>Use a clear call to action: “Subscribe for weekly YoungKush music & visuals.”</li>
+          <li>Place the link near the top of descriptions and in pinned comments.</li>
+          <li>Use different links/text per placement so you can track what works (manually or with a shortener).</li>
+        </ul>
+
+        <div class="callout" style="margin-top:1.5rem;">
+          <strong>Subscribe to Young Network channels</strong>
+          <p class="muted" style="margin:.5rem 0 0;">Use the quick-pick buttons above or visit the full channels page.</p>
+          <div class="btn-row">
+            <a class="btn primary" href="/subscribe/">All channels</a>
+            <a class="btn btn-ghost" href="/youtube-growth-guide/">YouTube growth guide</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    (() => {
+      const input = document.getElementById('yt-channel-input');
+      const btn = document.getElementById('yt-generate-btn');
+      const err = document.getElementById('yt-tool-error');
+      const outLink = document.getElementById('yt-out-link');
+      const outHtml = document.getElementById('yt-out-html');
+      const outMd = document.getElementById('yt-out-md');
+      const preview = document.getElementById('yt-preview-btn');
+      const chips = document.querySelectorAll('[data-channel-url]');
+      const copyBtns = document.querySelectorAll('[data-copy-target]');
+
+      const setError = (msg) => { if (err) err.textContent = msg || ''; };
+      const clean = (v) => (v || '').trim();
+
+      function normalizeChannel(raw) {
+        let v = clean(raw);
+        if (!v) return { error: 'Paste a YouTube channel URL, @handle, or channel ID.' };
+
+        // raw @handle
+        if (v.startsWith('@')) {
+          const handle = v.replace(/^@+/, '').split(/[/?#\s]/)[0];
+          if (!handle) return { error: 'That @handle looks incomplete.' };
+          return { url: `https://www.youtube.com/@${handle}` };
+        }
+
+        // channel ID (UC...)
+        if (/^UC[\w-]{20,}$/.test(v)) {
+          return { url: `https://www.youtube.com/channel/${v}` };
+        }
+
+        // bare handle without @
+        if (/^[A-Za-z0-9._-]{3,}$/.test(v) && !v.includes('.') && !v.includes('/')) {
+          return { url: `https://www.youtube.com/@${v}` };
+        }
+
+        // URL-ish without protocol
+        if (!/^https?:\/\//i.test(v) && (v.includes('youtube.com') || v.includes('youtu.be'))) {
+          v = 'https://' + v;
+        }
+
+        let u;
+        try { u = new URL(v); } catch { return { error: 'Could not read that input. Try a full YouTube channel URL or @handle.' }; }
+        const host = u.hostname.replace(/^www\./, '').replace(/^m\./, '').toLowerCase();
+        if (!['youtube.com', 'youtube-nocookie.com', 'youtu.be'].includes(host)) {
+          return { error: 'Please use a YouTube channel URL or @handle.' };
+        }
+
+        const parts = u.pathname.split('/').filter(Boolean);
+        if (parts.length === 0) return { error: 'That URL is missing a channel handle or ID.' };
+
+        // /@handle
+        if (parts[0].startsWith('@')) {
+          const handle = parts[0].replace(/^@+/, '');
+          if (!handle) return { error: 'That @handle looks incomplete.' };
+          return { url: `https://www.youtube.com/@${handle}` };
+        }
+        // /channel/UC...
+        if (parts[0] === 'channel' && parts[1]) {
+          return { url: `https://www.youtube.com/channel/${parts[1]}` };
+        }
+        // /c/name or /user/name
+        if ((parts[0] === 'c' || parts[0] === 'user') && parts[1]) {
+          return { url: `https://www.youtube.com/${parts[0]}/${parts[1]}` };
+        }
+        // /handle (new style sometimes copied oddly) or fallback first segment
+        if (parts[0] && !['watch', 'shorts', 'playlist', 'feed', 'results'].includes(parts[0])) {
+          // could be custom/legacy path
+          return { url: `https://www.youtube.com/${parts[0]}` };
+        }
+
+        return { error: 'Use a YouTube channel URL (not a single video link). Example: https://www.youtube.com/@YourHandle' };
+      }
+
+      function generate() {
+        setError('');
+        const result = normalizeChannel(input?.value || '');
+        if (result.error) {
+          setError(result.error);
+          if (outLink) outLink.value = '';
+          if (outHtml) outHtml.value = '';
+          if (outMd) outMd.value = '';
+          if (preview) { preview.href = '#'; preview.setAttribute('aria-disabled', 'true'); }
+          return;
+        }
+        const subUrl = result.url + '?sub_confirmation=1';
+        const name = (input?.value || '').trim().startsWith('@') ? (input.value.trim()) : 'this channel';
+        if (outLink) outLink.value = subUrl;
+        if (outHtml) outHtml.value = `<a href="${subUrl}" target="_blank" rel="noopener noreferrer">Subscribe on YouTube</a>`;
+        if (outMd) outMd.value = `[Subscribe on YouTube](${subUrl})`;
+        if (preview) { preview.href = subUrl; preview.removeAttribute('aria-disabled'); }
+      }
+
+      btn?.addEventListener('click', generate);
+      input?.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); generate(); } });
+
+      chips.forEach((chip) => chip.addEventListener('click', () => {
+        const url = chip.getAttribute('data-channel-url') || '';
+        if (input) input.value = url;
+        generate();
+      }));
+
+      async function copyValue(el) {
+        const value = el?.value || '';
+        if (!value) return false;
+        try { await navigator.clipboard.writeText(value); return true; }
+        catch {
+          el.select(); el.setSelectionRange(0, value.length);
+          const ok = document.execCommand('copy');
+          el.blur();
+          return ok;
+        }
+      }
+
+      copyBtns.forEach((b) => b.addEventListener('click', async () => {
+        const id = b.getAttribute('data-copy-target');
+        const el = id ? document.getElementById(id) : null;
+        const ok = await copyValue(el);
+        const old = b.textContent;
+        b.textContent = ok ? 'Copied!' : 'Copy failed';
+        setTimeout(() => { b.textContent = old; }, 1600);
+      }));
+    })();
+  </script>
+</BaseLayout>

@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../consts';
+
+const pageUrl = new URL('/tools/', SITE.url).toString();
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'Free Creator Tools',
+  description: 'Free browser-based tools for creators from Young Network.',
+  url: pageUrl
+};
+---
+<BaseLayout
+  title="Free Creator Tools"
+  description="Free browser-based creator tools from Young Network — including a YouTube subscribe link generator."
+  canonical={pageUrl}
+  jsonLd={jsonLd}
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="breadcrumbs"><a href="/">Home</a> / <span>Tools</span></p>
+      <p class="eyebrow">Free Tools</p>
+      <h1>Free creator tools</h1>
+      <p class="lead">Simple, browser-based tools to help you grow your channels and share your links faster. No login required.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="grid grid-2">
+        <a class="card" href="/tools/youtube-subscribe-link-generator/">
+          <div class="card-body">
+            <span class="pill music">YouTube Tool</span>
+            <h3>YouTube Subscribe Link Generator</h3>
+            <p>Create an auto-subscribe link (<code>?sub_confirmation=1</code>) from any channel URL or @handle. Copy-ready link, HTML, and Markdown.</p>
+            <span class="link-arrow">Open tool →</span>
+          </div>
+        </a>
+
+        <a class="card" href="/subscribe/">
+          <div class="card-body">
+            <span class="pill techno">Channels</span>
+            <h3>All Young Network Subscribe Links</h3>
+            <p>One page with subscribe buttons for YN, Ultra YoungKush, Uplifting, YoungMaster Kids, and Milo Friends Learning.</p>
+            <span class="link-arrow">Open channels →</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
