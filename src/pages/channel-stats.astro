@@ -1,0 +1,91 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE, CHANNELS } from '../consts';
+
+const pageUrl = new URL('/channel-stats/', SITE.url).toString();
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: `${SITE.name} Channel Stats`,
+  description: 'Channel hub and growth snapshot for Young Network YouTube channels.',
+  url: pageUrl
+};
+---
+<BaseLayout
+  title="Channel Stats & Hub"
+  description="Track the Young Network channel hub: subscribe links, channel focus, and growth snapshots for YN, YK, Uplifting, YoungMaster Kids, and Milo Friends Learning."
+  canonical={pageUrl}
+  jsonLd={jsonLd}
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="breadcrumbs"><a href="/">Home</a> / <a href="/subscribe/">Subscribe</a> / <span>Channel Stats</span></p>
+      <p class="eyebrow">Growth Snapshot</p>
+      <h1>Channel stats & hub</h1>
+      <p class="lead">One place to track the Young Network channel family. Subscribe, watch, and follow the growth.</p>
+
+      <div class="metrics-strip" aria-label="Network metrics">
+        <div class="metric-card">
+          <div class="metric-label"><span>Network status</span><span class="status-live"><span class="status-dot" aria-hidden="true"></span>Live</span></div>
+          <div class="metric-value">{CHANNELS.length} Channels</div>
+          <div class="metric-bar" aria-hidden="true"><span style="width:100%"></span></div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label"><span>Subscribe links</span><span class="metric-delta">Ready</span></div>
+          <div class="metric-value">1-click</div>
+          <div class="metric-bar" aria-hidden="true"><span></span></div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label"><span>Content lanes</span><span class="metric-delta">Active</span></div>
+          <div class="metric-value">5</div>
+          <div class="metric-bar" aria-hidden="true"><span></span></div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label"><span>Tools</span><span class="metric-delta">Online</span></div>
+          <div class="metric-value">Free</div>
+          <div class="metric-bar" aria-hidden="true"><span></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Channels</p>
+          <h2>Per-channel snapshot</h2>
+          <p class="muted">Public snapshot cards — update numbers anytime in <code>src/consts.ts</code> or this page.</p>
+        </div>
+      </div>
+
+      <div class="channel-grid">
+        {CHANNELS.map((ch) => (
+          <article class="channel-card" style={`--ch-accent:${ch.accent}`}>
+            <div class="channel-card-top">
+              <span class="channel-badge">{ch.shortLabel}</span>
+              <span class="status-live" style="font-size:.8rem;"><span class="status-dot" aria-hidden="true" style={`background:${ch.accent}; box-shadow:0 0 0 4px color-mix(in srgb, ${ch.accent} 15%, transparent), 0 0 18px ${ch.accent};`}></span>Active</span>
+            </div>
+            <h3 class="channel-name">{ch.name}</h3>
+            <p class="channel-handle">{ch.handle}</p>
+            <p class="muted channel-desc">{ch.description}</p>
+            <div class="metrics-strip" style="grid-template-columns:1fr 1fr; margin-top:.25rem;">
+              <div class="metric-card" style="padding:.75rem;">
+                <div class="metric-label"><span>Status</span><span class="metric-delta">Live</span></div>
+                <div class="metric-value" style="font-size:1.05rem;">Public</div>
+              </div>
+              <div class="metric-card" style="padding:.75rem;">
+                <div class="metric-label"><span>CTA</span><span class="metric-delta">Ready</span></div>
+                <div class="metric-value" style="font-size:1.05rem;">Subscribe</div>
+              </div>
+            </div>
+            <div class="btn-row" style="margin-top:auto;">
+              <a class="btn primary" href={ch.subscribeUrl} target="_blank" rel="noopener noreferrer">Subscribe</a>
+              <a class="btn btn-ghost" href={ch.url} target="_blank" rel="noopener noreferrer">Open channel</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
